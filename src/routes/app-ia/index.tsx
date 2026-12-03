@@ -45,7 +45,7 @@ const excelAppCourseJsonLd = {
   offers: {
     "@type": "Offer",
     category: "Paid",
-    price: String(COURSE.priceFounder),
+    price: String(COURSE.price),
     priceCurrency: COURSE.currency,
     availability: "https://schema.org/LimitedAvailability",
     url: `${EXCEL_APP_URL}#inscripcion`,

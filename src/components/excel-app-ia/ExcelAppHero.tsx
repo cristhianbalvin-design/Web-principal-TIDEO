@@ -4,10 +4,10 @@ import { ExcelToApp } from "./mockups/ExcelToApp";
 import { PrimaryCta } from "./shared";
 
 const facts = [
-  { icon: Clock, label: "24 horas en vivo" },
-  { icon: CalendarDays, label: "6 sábados" },
+  { icon: Clock, label: "12 h en vivo + 2 h personalizadas" },
+  { icon: CalendarDays, label: "Lunes y miércoles · 7 a 10 p. m." },
   { icon: Users, label: "Máximo 12 participantes" },
-  { icon: UserCheck, label: "60 min de asesoría individual" },
+  { icon: UserCheck, label: "Asesoría individual incluida" },
 ];
 
 export function ExcelAppHero() {
@@ -74,12 +74,11 @@ export function ExcelAppHero() {
 
           <div className="mt-8 flex flex-col items-center gap-1.5">
             <p className="text-sm text-muted-foreground">
-              Precio fundador ·{" "}
+              Inversión ·{" "}
               <strong className="text-2xl font-semibold text-foreground align-middle">
-                {formatPEN(COURSE.priceFounder)}
+                {formatPEN(COURSE.price)}
               </strong>{" "}
-              hasta el {COURSE.founderDeadlineLabel} · o {COURSE.installments} cuotas de{" "}
-              {formatPEN(COURSE.installmentAmount)}
+              · inscripción hasta el {COURSE.enrollmentDeadlineLabel}
             </p>
             <p className="text-sm text-muted-foreground">
               <strong className="text-foreground font-medium">Inicio:</strong> {COURSE.startLabel}.{" "}

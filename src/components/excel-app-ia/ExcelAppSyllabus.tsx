@@ -3,16 +3,16 @@ import { SectionHeader } from "@/components/site/SectionHeader";
 import { SESSIONS } from "@/content/excel-app-ia";
 import { Section } from "./shared";
 
-/** Sección 7: qué sucederá en cada sábado. */
+/** Sección 7: qué sucederá en cada clase. */
 export function ExcelAppSyllabus() {
   return (
     <Section id="temario" className="border-t border-hairline" width="max-w-5xl">
       <SectionHeader
         align="center"
-        eyebrow="Temario · Qué sucederá en cada sábado"
+        eyebrow="Temario · Qué sucederá en cada clase"
         title={
           <>
-            Seis sesiones. Un proyecto que{" "}
+            Cuatro sesiones. Un proyecto que{" "}
             <span className="font-serif-italic text-academy">toma forma</span>.
           </>
         }

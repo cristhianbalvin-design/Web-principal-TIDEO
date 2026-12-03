@@ -47,11 +47,14 @@ export function ExcelAppConversionBar() {
             </span>
             <span className="hidden md:inline">
               {" "}
-              — 24 horas en vivo · 12 vacantes máximo · Inicio {COURSE.startShort} ·{" "}
+              — 12 h en vivo + 2 h personalizadas · 12 vacantes máximo · Inicio {
+                COURSE.startShort
+              }{" "}
+              ·{" "}
             </span>
             <span className="block md:inline">
-              <strong className="text-academy">{formatPEN(COURSE.priceFounder)}</strong> precio
-              fundador hasta el {COURSE.founderDeadlineLabel}
+              <strong className="text-academy">{formatPEN(COURSE.price)}</strong> · inscripción
+              hasta el {COURSE.enrollmentDeadlineLabel}
             </span>
           </p>
           <a

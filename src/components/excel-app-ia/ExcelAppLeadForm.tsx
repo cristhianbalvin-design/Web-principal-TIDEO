@@ -98,11 +98,11 @@ export function ExcelAppLeadForm() {
         <div className="lg:sticky lg:top-28">
           <div className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-muted-foreground">
             <span className="w-6 h-px bg-primary/60" />
-            Primera cohorte
+            Segunda edición
           </div>
           <h2 className="mt-5 text-4xl md:text-5xl font-semibold tracking-tight leading-tight text-gradient">
             Tu próxima solución empresarial puede comenzar con una idea y{" "}
-            <span className="font-serif-italic text-academy">seis sábados</span> de trabajo bien
+            <span className="font-serif-italic text-academy">cuatro clases</span> de trabajo bien
             enfocado.
           </h2>
           <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed">
@@ -116,10 +116,10 @@ export function ExcelAppLeadForm() {
           </p>
           <ul className="mt-8 grid grid-cols-2 gap-3 text-sm">
             {[
-              ["24 h", "en vivo"],
+              ["12 h + 2 h", "en vivo y personalizadas"],
               ["12", "participantes máx."],
               [COURSE.startShort, "inicio"],
-              [formatPEN(COURSE.priceFounder), "precio fundador"],
+              [formatPEN(COURSE.price), "inversión"],
             ].map(([n, l]) => (
               <li key={l} className="rounded-xl border border-hairline bg-surface/40 p-4">
                 <span className="block text-xl font-semibold text-foreground">{n}</span>
