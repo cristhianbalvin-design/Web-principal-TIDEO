@@ -16,16 +16,14 @@ export function ExcelAppMethod() {
       <Section id="metodo" className="border-t border-hairline">
         <SectionHeader
           align="center"
-          eyebrow="El método · 24 horas, un proceso claro"
+          eyebrow="El método · 12 horas grupales + 2 personalizadas"
           title={
             <>
-              6 horas juntos. 12 horas construyendo tu MVP.{" "}
-              <span className="font-serif-italic text-academy">
-                6 horas para dominar lo importante.
-              </span>
+              6 horas construyendo juntos. 6 horas con tu proyecto.{" "}
+              <span className="font-serif-italic text-academy">2 horas solo para ti.</span>
             </>
           }
-          description="24 horas síncronas repartidas en seis sesiones de cuatro horas. Los doce participantes asisten a todas las sesiones."
+          description="12 horas grupales en vivo, repartidas en cuatro sesiones de tres horas (lunes y miércoles, de 7 a 10 p. m.), más 2 horas personalizadas por alumno: 14 horas en total."
         />
 
         <ol className="mt-14 grid gap-5 lg:grid-cols-3">
@@ -68,21 +66,22 @@ export function ExcelAppMethod() {
                 </tr>
                 <tr>
                   <td className="px-5 py-3 text-foreground/90">
-                    Laboratorio de MVP con asesoría individual por turnos
-                  </td>
-                  <td className="px-5 py-3 text-right font-mono">12</td>
-                </tr>
-                <tr>
-                  <td className="px-5 py-3 text-foreground/90">
-                    Teoría aplicada y preguntas grupales
+                    Tu proyecto propio y resolución de dudas (grupal)
                   </td>
                   <td className="px-5 py-3 text-right font-mono">6</td>
                 </tr>
+                <tr>
+                  <td className="px-5 py-3 text-foreground/90">
+                    Asesoría personalizada (1 h de acompañamiento + 1 h de escucha de tu trabajo
+                    final)
+                  </td>
+                  <td className="px-5 py-3 text-right font-mono">2</td>
+                </tr>
                 <tr className="bg-academy/[0.06]">
                   <th scope="row" className="px-5 py-3 text-left font-semibold text-foreground">
-                    Total de clases en vivo por participante
+                    Total por participante
                   </th>
-                  <td className="px-5 py-3 text-right font-mono font-semibold text-academy">24</td>
+                  <td className="px-5 py-3 text-right font-mono font-semibold text-academy">14</td>
                 </tr>
               </tbody>
             </table>
@@ -90,9 +89,10 @@ export function ExcelAppMethod() {
           <div className="flex items-start gap-4 rounded-2xl border border-academy/30 bg-academy/[0.06] p-6">
             <Info className="w-5 h-5 text-academy shrink-0 mt-0.5" />
             <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
-              <strong className="text-foreground">Importante:</strong> la asesoría individual está{" "}
-              <strong className="text-foreground">incluida</strong> dentro de las 12 horas de
-              laboratorio. No se agrega como una hora adicional a las 24 horas anunciadas.
+              <strong className="text-foreground">Importante:</strong> las 12 horas son de clases
+              grupales en vivo. Las 2 horas personalizadas están{" "}
+              <strong className="text-foreground">incluidas</strong> en el precio y se agendan
+              aparte con cada alumno.
             </p>
           </div>
         </div>
@@ -109,13 +109,13 @@ export function ExcelAppMethod() {
                   <span className="font-serif-italic text-academy">ejemplo del instructor</span>.
                 </>
               }
-              description="Desde la tercera sesión, cada participante trabaja en su aplicación. Tendrás un plan de avance y un turno específico para revisar tu caso con el instructor."
+              description="Desde la tercera sesión, cada participante trabaja en su aplicación. Además de las clases, tienes 2 horas personalizadas para avanzar y revisar tu caso con el instructor."
             />
             <div className="mt-8 grid grid-cols-3 gap-3 max-w-md">
               {[
-                ["3", "turnos"],
-                ["20", "min c/u"],
-                ["60", "min exclusivos"],
+                ["2", "horas"],
+                ["1", "h acompañamiento"],
+                ["1", "h escucha final"],
               ].map(([n, l]) => (
                 <div
                   key={l}
@@ -132,7 +132,7 @@ export function ExcelAppMethod() {
 
           <div className="rounded-2xl border border-hairline bg-surface/40 p-6 sm:p-8">
             <h3 className="flex items-center gap-2 text-sm font-mono uppercase tracking-widest text-academy">
-              <UserCheck className="h-4 w-4" /> Así funcionan las sesiones 3 a 6
+              <UserCheck className="h-4 w-4" /> Así funcionan las sesiones 3 y 4 y la asesoría
             </h3>
             <ol className="mt-6 space-y-5">
               {MENTORING_STEPS.map((step, i) => (
@@ -148,7 +148,8 @@ export function ExcelAppMethod() {
               <strong className="text-foreground">
                 No tendrás que competir por la atención del instructor en un chat masivo.
               </strong>{" "}
-              Los turnos estarán planificados y serán parte del servicio que contrataste.
+              Las 2 horas personalizadas están planificadas y son parte del servicio que
+              contrataste.
             </p>
           </div>
         </div>

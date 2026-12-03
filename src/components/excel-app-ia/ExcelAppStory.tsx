@@ -102,7 +102,7 @@ export function ExcelAppStory() {
             Los temas más avanzados —automatizaciones, agentes de IA, integraciones con otros
             sistemas y extensión a más áreas— quedan para los siguientes niveles de la ruta. El
             alcance de cada proyecto se revisará antes de la etapa personalizada para hacerlo viable
-            dentro de las 24 horas.
+            dentro de las 14 horas del curso.
           </p>
         </div>
       </Section>

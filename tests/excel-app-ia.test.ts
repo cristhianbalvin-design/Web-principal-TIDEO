@@ -97,14 +97,15 @@ describe("contenido publicado", () => {
     }
   });
 
-  it("las 6 sesiones caen en sábado y coinciden con inicio y fin del curso", () => {
+  it("las 4 sesiones caen en lunes o miércoles y coinciden con inicio y fin del curso", () => {
     const months: Record<string, number> = { diciembre: 11, enero: 0 };
     const dates = content.SESSIONS.map((s) => {
       const m = s.date.match(/(\d+) de (\w+) de (\d{4})/);
       if (!m) throw new Error(s.date);
       return new Date(Date.UTC(Number(m[3]), months[m[2]], Number(m[1])));
     });
-    for (const d of dates) expect(d.getUTCDay()).toBe(6);
+    expect(dates).toHaveLength(content.COURSE.sessions);
+    for (const d of dates) expect([1, 3]).toContain(d.getUTCDay());
     expect(dates[0].toISOString().slice(0, 10)).toBe(content.COURSE.startDate);
     expect(dates.at(-1)!.toISOString().slice(0, 10)).toBe(content.COURSE.endDate);
   });

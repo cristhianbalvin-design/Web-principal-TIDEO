@@ -6,13 +6,17 @@ import { PrimaryCta, Section } from "./shared";
 const modality = [
   ["Modalidad", "Virtual en vivo."],
   [
-    "Duración",
-    "24 horas síncronas de participación por alumno, distribuidas en 6 sesiones de 4 horas.",
+    "Horario",
+    "Lunes y miércoles, de 7:00 a 10:00 p. m. (hora de Perú). Clases: 14, 16, 21 y 23 de diciembre.",
   ],
-  ["Grupo", "Máximo 12 participantes."],
   [
-    "Mentoría exclusiva",
-    "60 minutos acumulados por alumno, incluidos dentro de las horas del programa.",
+    "Duración",
+    "12 horas grupales en vivo (4 sesiones de 3 horas) + 2 horas personalizadas por alumno = 14 horas.",
+  ],
+  ["Grupo", "Mínimo 8 y máximo 12 participantes."],
+  [
+    "Asesoría personalizada",
+    "2 horas por alumno, agendadas aparte: 1 hora de acompañamiento en el desarrollo y 1 hora de escucha de tu trabajo final.",
   ],
   [
     "Herramientas",
@@ -29,15 +33,17 @@ export function ExcelAppPricing() {
           eyebrow="Fechas, horarios y modalidad"
           title={
             <>
-              Primera cohorte ·{" "}
-              <span className="font-serif-italic text-academy">Diciembre 2026 – Enero 2027</span>
+              Segunda edición ·{" "}
+              <span className="font-serif-italic text-academy">
+                Lunes y miércoles · Diciembre 2026
+              </span>
             </>
           }
         />
         <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:items-start">
           <div className="overflow-x-auto rounded-2xl border border-hairline">
             <table className="w-full text-sm">
-              <caption className="sr-only">Calendario de sesiones de la primera cohorte</caption>
+              <caption className="sr-only">Calendario de sesiones de la segunda edición</caption>
               <thead className="bg-surface/60 text-left text-xs uppercase tracking-wider text-muted-foreground">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-medium">
@@ -95,21 +101,17 @@ export function ExcelAppPricing() {
               className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-academy/20 blur-3xl"
             />
             <p className="text-xs font-mono uppercase tracking-widest text-academy">
-              Precio fundador — {COURSE.cohort}
+              Inversión — {COURSE.cohort}
             </p>
             <p className="mt-4 text-5xl sm:text-6xl font-semibold tracking-tight text-foreground">
-              {formatPEN(COURSE.priceFounder)}
+              {formatPEN(COURSE.price)}
             </p>
             <p className="mt-3 text-sm text-foreground/90">
-              Hasta el <strong>{COURSE.founderDeadlineLabel}</strong>. Desde el día siguiente:{" "}
-              {formatPEN(COURSE.priceRegular)}.
+              Inscripción hasta el <strong>{COURSE.enrollmentDeadlineLabel}</strong> a las 11:59 p.
+              m.
             </p>
             <p className="mt-2 text-sm text-muted-foreground">
-              O en{" "}
-              <strong className="text-foreground">
-                {COURSE.installments} cuotas de {formatPEN(COURSE.installmentAmount)}
-              </strong>
-              . Pago por Plin o transferencia.
+              Pago por Plin o transferencia a nombre de TIDEO Tech &amp; Strategy.
             </p>
             <p className="mt-6 text-sm text-foreground/90">
               <strong>Vacantes limitadas a 12 personas</strong> para preservar la atención

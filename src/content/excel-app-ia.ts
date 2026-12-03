@@ -1,7 +1,7 @@
 /**
  * Contenido de la landing "De Excel a tu Propia App con IA" (AI Business Builder · Nivel 1).
  *
- * Fuente: documento de copy comercial de TIDEO (nov-2026). Las notas internas entre
+ * Fuente: documento de copy comercial de TIDEO (nov-2026), ajustado el 3-dic-2026 a la 2.ª edición (lunes y miércoles). Las notas internas entre
  * corchetes del documento NO se publican; lo pendiente de definir (docente, IGV, política
  * de inasistencias, mínimo de apertura, constancia, grabaciones) queda fuera de la página
  * hasta que esté confirmado.
@@ -13,25 +13,26 @@ export const COURSE = {
   name: "De Excel a tu Propia App con IA",
   program: "AI Business Builder",
   level: "Nivel 1",
-  cohort: "Primera cohorte",
-  hours: 24,
-  sessions: 6,
+  cohort: "Segunda edición · Lunes y miércoles",
+  /** Total por alumno: 12 h grupales en vivo + 2 h personalizadas. */
+  hours: 14,
+  groupHours: 12,
+  personalHours: 2,
+  sessions: 4,
+  sessionHours: 3,
   maxSeats: 12,
-  mentoringMinutes: 60,
-  priceFounder: 790,
-  priceRegular: 890,
-  /** Último día del precio fundador (después rige priceRegular). */
-  founderDeadline: "2026-11-30",
-  founderDeadlineLabel: "30 de noviembre",
-  installments: 2,
-  installmentAmount: 395,
+  minSeats: 8,
+  price: 500,
+  /** Último momento para inscribirse (domingo previo al inicio). */
+  enrollmentDeadline: "2026-12-13",
+  enrollmentDeadlineLabel: "domingo 13 de diciembre",
   currency: "PEN",
-  startDate: "2026-12-05",
-  endDate: "2027-01-23",
-  startLabel: "sábado 5 de diciembre de 2026",
-  startShort: "5 dic.",
-  schedule: "9:00 a. m. a 1:00 p. m. (hora de Perú)",
-  scheduleShort: "9:00 a. m. – 1:00 p. m.",
+  startDate: "2026-12-14",
+  endDate: "2026-12-23",
+  startLabel: "lunes 14 de diciembre de 2026",
+  startShort: "14 dic.",
+  schedule: "lunes y miércoles, de 7:00 p. m. a 10:00 p. m. (hora de Perú)",
+  scheduleShort: "7:00 – 10:00 p. m.",
   mode: "Virtual en vivo",
 } as const;
 
@@ -40,10 +41,10 @@ export const formatPEN = (n: number) => `S/ ${n.toLocaleString("es-PE")}`;
 export const SEO = {
   title: "De Excel a tu Propia App con IA | TIDEO AI Business Builder",
   description:
-    "Aprende a construir tu primera app empresarial con inteligencia artificial. 24 horas en vivo, app de referencia guiada, MVP funcional propio y mentoría individual. Inicio 5 de diciembre de 2026.",
+    "Aprende a construir tu primera app empresarial con inteligencia artificial. 12 horas grupales en vivo más 2 horas personalizadas por alumno: app de referencia guiada, MVP funcional propio y acompañamiento individual. Lunes y miércoles de 7 a 10 p. m., inicio 14 de diciembre de 2026.",
   ogTitle: "Construye tu propia App Empresarial con IA | TIDEO",
   ogDescription:
-    "No solo aprendas prompts: construye una app de referencia guiada y desarrolla tu propio MVP funcional con mentoría personalizada. Primera cohorte, diciembre 2026.",
+    "No solo aprendas prompts: construye una app de referencia guiada y desarrolla tu propio MVP funcional con mentoría personalizada. Lunes y miércoles desde el 14 de diciembre de 2026.",
 } as const;
 
 export const WHATSAPP_MESSAGE =
@@ -86,26 +87,26 @@ export const AUDIENCE_YES = [
 ] as const;
 
 export const AUDIENCE_NO =
-  "No es el programa adecuado si buscas aprender ingeniería de software desde cero con profundidad académica, o construir en seis sesiones un ERP completo o un sistema crítico que integre toda la operación de la empresa.";
+  "No es el programa adecuado si buscas aprender ingeniería de software desde cero con profundidad académica, o construir en cuatro sesiones un ERP completo o un sistema crítico que integre toda la operación de la empresa.";
 
 /* ───────────────────────── 5 · Diferencia ───────────────────────── */
 
 export const DIFFERENCES = [
   {
     title: "Empiezas construyendo, no acumulando teoría",
-    text: "En las primeras seis horas desarrollamos juntos una aplicación de referencia funcional. Aprendes viendo cómo un requerimiento se convierte en interfaz, datos y funcionalidades.",
+    text: "En las primeras seis horas (sesiones 1 y 2) desarrollamos juntos una aplicación de referencia funcional. Aprendes viendo cómo un requerimiento se convierte en interfaz, datos y funcionalidades.",
   },
   {
     title: "Después, el proyecto es tuyo",
-    text: "A partir de la tercera sesión ya no tienes que desarrollar exactamente el mismo caso que los demás. Trabajas en tu propio MVP, con un alcance acordado y metas de avance concretas.",
+    text: "A partir de la tercera sesión ya no tienes que desarrollar exactamente el mismo caso que los demás. Empiezas tu propio proyecto, con un alcance acordado y metas de avance concretas.",
   },
   {
     title: "Tienes asesoría individual garantizada",
-    text: "Cada participante recibe 60 minutos de atención exclusiva, distribuidos en tres turnos de 20 minutos durante los laboratorios. Tu asesoría se concentra en tus decisiones, bloqueos y mejoras; no se diluye en una clase masiva.",
+    text: "Además de las 12 horas grupales, cada participante recibe 2 horas personalizadas: 1 hora de acompañamiento mientras desarrolla su proyecto y 1 hora en la que el instructor escucha su trabajo final. Se concentran en tus decisiones, bloqueos y mejoras; no se diluyen en una clase masiva.",
   },
   {
     title: "Aprendes en un grupo reducido",
-    text: "Máximo 12 participantes por cohorte. Los doce asisten a las mismas sesiones. Mientras el instructor asesora individualmente a algunos, el resto continúa avanzando en su aplicación con guías e hitos de trabajo.",
+    text: "Máximo 12 participantes por cohorte. Los participantes asisten a las mismas sesiones en vivo y avanzan con guías e hitos de trabajo claros.",
   },
   {
     title: "Aprendes metodología, no dependencia de una plataforma",
@@ -122,32 +123,32 @@ export const DIFFERENCES = [
 export const PHASES = [
   {
     tag: "Fase 1",
-    title: "Construcción guiada",
+    title: "Construcción guiada en grupo",
     hours: 6,
-    when: "Sesiones 1 y 2",
-    text: "Construiremos una aplicación empresarial de referencia siguiendo la misma metodología y secuencia de prompts. Verás cómo definir el alcance, diseñar las primeras pantallas, organizar la información y conectar las funciones esenciales.",
+    when: "Sesiones 1 y 2 · 3 horas por sesión",
+    text: "Construiremos juntos una aplicación empresarial de referencia siguiendo la misma metodología y secuencia de prompts. Verás cómo definir el alcance, diseñar las primeras pantallas, organizar la información y conectar las funciones esenciales.",
   },
   {
     tag: "Fase 2",
-    title: "Laboratorio de MVP con asesoría",
-    hours: 12,
-    when: "Sesiones 3 a 6 · 3 horas por sesión",
-    text: "Cada participante desarrolla su propio proyecto. El instructor revisa avances en turnos de asesoría individual; los demás trabajan simultáneamente en sus aplicaciones. Cada alumno recibe tres turnos de 20 minutos: una hora acumulada de mentoría personalizada.",
+    title: "Tu proyecto propio y resolución de dudas",
+    hours: 6,
+    when: "Sesiones 3 y 4 · 3 horas por sesión",
+    text: "Cada participante empieza a desarrollar su propio proyecto en vivo, con el grupo. Resolvemos dudas, bloqueos y errores frecuentes, y se cubren conceptos prácticos sobre alcance del MVP, datos, prompts, pruebas y publicación.",
   },
   {
     tag: "Fase 3",
-    title: "Complementos y preguntas grupales",
-    hours: 6,
-    when: "2 h en la sesión 2 y 1 h en cada sesión 3 a 6",
-    text: "Conceptos prácticos sobre alcance del MVP, datos, prompts, depuración, pruebas, fundamentos de seguridad, publicación de la aplicación y siguientes pasos. También resolvemos dudas que pueden beneficiar a todo el grupo.",
+    title: "Asesoría personalizada",
+    hours: 2,
+    when: "2 horas por alumno · agendadas aparte",
+    text: "1 hora de acompañamiento mientras desarrollas tu proyecto y 1 hora en la que el instructor escucha y revisa tu trabajo final. Se coordina con cada participante después de las clases grupales.",
   },
 ] as const;
 
 export const MENTORING_STEPS = [
-  "Durante las primeras 3 horas, todos trabajan en paralelo. El instructor atiende turnos individuales de 20 minutos.",
-  "Mientras recibes asesoría, nos enfocamos en la decisión o bloqueo más importante de tu proyecto: requerimientos, estructura de datos, prompt, error, prueba o siguiente funcionalidad.",
-  "Cuando no estás en tu turno, continúas avanzando con una guía de trabajo y una lista de objetivos para esa sesión.",
-  "En la última hora, el grupo completo recibe contenido complementario y comparte preguntas y aprendizajes.",
+  "En las clases grupales (sesiones 3 y 4) empiezas tu proyecto propio, con el grupo y el instructor disponibles para tus dudas.",
+  "Después de las clases, coordinamos contigo una hora de acompañamiento individual mientras desarrollas tu aplicación, enfocada en tu decisión o bloqueo más importante.",
+  "Avanzas con una guía de trabajo y una lista de objetivos para llegar a una versión presentable de tu proyecto.",
+  "Cierras con una hora en la que el instructor escucha tu trabajo final, lo revisa contigo y define los siguientes pasos.",
 ] as const;
 
 /* ───────────────────────── 7 · Temario ───────────────────────── */
@@ -167,8 +168,8 @@ export interface Session {
 export const SESSIONS: Session[] = [
   {
     n: 1,
-    date: "Sábado 5 de diciembre de 2026",
-    dateShort: "5 dic.",
+    date: "Lunes 14 de diciembre de 2026",
+    dateShort: "14 dic.",
     title: "De la idea a la primera versión de una aplicación",
     phase: 1,
     topics: [
@@ -182,8 +183,8 @@ export const SESSIONS: Session[] = [
   },
   {
     n: 2,
-    date: "Sábado 12 de diciembre de 2026",
-    dateShort: "12 dic.",
+    date: "Miércoles 16 de diciembre de 2026",
+    dateShort: "16 dic.",
     title: "App de referencia terminada + diseño de tu propio MVP",
     phase: 1,
     topics: [
@@ -198,58 +199,37 @@ export const SESSIONS: Session[] = [
   },
   {
     n: 3,
-    date: "Sábado 19 de diciembre de 2026",
-    dateShort: "19 dic.",
-    title: "Tu MVP: arquitectura mínima y primer desarrollo",
+    date: "Lunes 21 de diciembre de 2026",
+    dateShort: "21 dic.",
+    title: "Tu proyecto: arquitectura mínima y primer desarrollo",
     phase: 2,
     topics: [
-      "3 horas de laboratorio con avance autónomo y turnos de asesoría individual.",
-      "Desarrollo de la estructura del proyecto, pantallas y datos principales.",
-      "1 hora grupal: prompts de iteración, control del alcance y organización del trabajo.",
+      "Desarrollo de la estructura de tu proyecto, pantallas y datos principales.",
+      "Resolución de dudas y bloqueos con el grupo y el instructor.",
+      "Prompts de iteración, control del alcance y organización del trabajo.",
     ],
-    deliverable: "Estructura inicial del MVP propio y backlog priorizado.",
+    deliverable: "Estructura inicial del MVP propio y lista priorizada de funcionalidades.",
   },
   {
     n: 4,
-    date: "Sábado 9 de enero de 2027",
-    dateShort: "9 ene.",
-    title: "Funcionalidades y datos que realmente funcionen",
+    date: "Miércoles 23 de diciembre de 2026",
+    dateShort: "23 dic.",
+    title: "Funcionalidades, pruebas y publicación",
     phase: 2,
     topics: [
-      "3 horas de laboratorio con avance autónomo y turnos de asesoría individual.",
       "Construcción de funcionalidades esenciales, formularios y consultas.",
-      "1 hora grupal: modelamiento de datos, depuración y validación de datos.",
+      "Pruebas funcionales, corrección de errores, permisos y fundamentos de seguridad.",
+      "Publicación de la aplicación y plan para seguir evolucionándola.",
     ],
-    deliverable: "Flujo principal del MVP en funcionamiento.",
-  },
-  {
-    n: 5,
-    date: "Sábado 16 de enero de 2027",
-    dateShort: "16 ene.",
-    title: "Del prototipo a un MVP verificable",
-    phase: 2,
-    topics: [
-      "3 horas de laboratorio con avance autónomo y turnos de asesoría individual.",
-      "Corrección de errores, mejora del flujo de usuario y revisión de datos.",
-      "1 hora grupal: pruebas funcionales, permisos y fundamentos de seguridad.",
-    ],
-    deliverable: "Aplicación probada y lista para publicar.",
-  },
-  {
-    n: 6,
-    date: "Sábado 23 de enero de 2027",
-    dateShort: "23 ene.",
-    title: "Presenta tu aplicación y define su siguiente versión",
-    phase: 2,
-    topics: [
-      "3 horas de laboratorio con últimos ajustes y turnos de asesoría individual.",
-      "Presentación de tu aplicación y revisión de criterios de aceptación.",
-      "1 hora grupal: publicación de la aplicación, puesta en uso con tu equipo y plan de mejoras.",
-    ],
-    deliverable: "Tu aplicación publicada y lista para usarse, y su hoja de ruta de evolución.",
-    plural: true,
+    deliverable: "Flujo principal de tu MVP en funcionamiento y plan para terminarlo.",
   },
 ];
+
+/** Las 2 h personalizadas se agendan aparte con cada alumno, después de la sesión 4. */
+export const PERSONAL_SESSIONS = [
+  "1 hora de acompañamiento mientras desarrollas tu proyecto.",
+  "1 hora en la que el instructor escucha y revisa tu trabajo final.",
+] as const;
 
 /* ───────────────────────── 8 · Proyectos ───────────────────────── */
 
@@ -433,13 +413,13 @@ export const LEVELS = [
 /* ───────────────────────── 13-14 · Inversión y requisitos ───────────────────────── */
 
 export const INCLUDES = [
-  "24 horas de formación y laboratorio en vivo.",
+  "12 horas de clases grupales en vivo (4 sesiones de 3 horas, lunes y miércoles).",
   "Construcción guiada de una aplicación de referencia.",
   "Desarrollo de un MVP personal, sujeto a alcance validado.",
-  "60 minutos de asesoría individual exclusiva, distribuidos en tres turnos.",
+  "2 horas personalizadas por alumno: 1 hora de acompañamiento y 1 hora de escucha de tu trabajo final.",
   "Guía de prompts y metodología de trabajo utilizada durante el curso.",
   "Ejercicios, criterios de prueba y lista de verificación del MVP.",
-  "Espacios grupales de preguntas y resolución de problemas comunes.",
+  "Espacios grupales de preguntas y resolución de problemas comunes dentro de las clases.",
   "Orientación sobre cómo continuar evolucionando tu aplicación.",
   "Certificado de TIDEO Tech & Strategy avalado por el docente.",
 ] as const;
@@ -457,8 +437,8 @@ export const REQUIREMENTS = [
 
 export const FAQS: { q: string; a: string }[] = [
   {
-    q: "¿Hasta cuándo rige el precio fundador? ¿Puedo pagar en cuotas?",
-    a: "El precio fundador de S/ 790 rige hasta el 30 de noviembre; desde el 1 de diciembre el precio es S/ 890. Puedes pagarlo completo o en 2 cuotas de S/ 395. Aceptamos Plin y transferencia bancaria a nombre de TIDEO Tech & Strategy; te enviamos los datos al confirmar tu vacante.",
+    q: "¿Cuánto cuesta y hasta cuándo puedo inscribirme?",
+    a: "El curso cuesta S/ 500. La inscripción cierra el domingo 13 de diciembre a las 11:59 p. m. y el curso abre con un mínimo de 8 participantes (máximo 12). Aceptamos Plin y transferencia bancaria a nombre de TIDEO Tech & Strategy; te enviamos los datos al confirmar tu vacante.",
   },
   {
     q: "¿Necesito saber programar?",
@@ -470,27 +450,27 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "¿Puedo desarrollar una idea completamente diferente a la del instructor?",
-    a: "Sí, siempre que sea viable dentro del tiempo y los recursos disponibles. Antes de iniciar el laboratorio personalizado revisaremos tu idea y definiremos un MVP funcional y viable dentro del curso.",
+    a: "Sí, siempre que sea viable dentro del tiempo y los recursos disponibles. Antes de empezar tu proyecto propio (sesión 3) revisaremos tu idea y definiremos un MVP funcional y viable dentro del curso.",
   },
   {
     q: "¿Puedo construir un ERP o un sistema de ventas completo?",
     a: "Puedes trabajar un proceso específico —por ejemplo, gestionar solicitudes, controlar inventarios o dar seguimiento a servicios—, pero no un ERP completo. El Nivel 1 se enfoca en un MVP funcional de un proceso de negocio; los módulos integrados y las capacidades avanzadas llegan en los siguientes niveles.",
   },
   {
-    q: "¿Cuántas horas de asesoría personalizada tendré?",
-    a: "Tendrás 60 minutos de asesoría individual exclusiva, repartidos en tres sesiones de 20 minutos. Están incluidos dentro de las 12 horas de laboratorio del programa y no se suman a las 24 horas anunciadas.",
+    q: "¿Cómo son las 12 horas grupales y las 2 horas personalizadas?",
+    a: "Son 12 horas de clases en vivo (4 sesiones de 3 horas, lunes y miércoles de 7 a 10 p. m.): 6 horas para construir juntos una app de referencia y 6 horas para empezar tu propio proyecto y resolver dudas. Además, cada alumno tiene 2 horas personalizadas: 1 hora de acompañamiento mientras desarrolla su proyecto y 1 hora en la que el instructor escucha su trabajo final. En total son 14 horas por alumno.",
   },
   {
-    q: "¿Qué hacen los demás alumnos cuando estás asesorando a otra persona?",
-    a: "Todos siguen conectados y avanzan en paralelo sobre sus propios proyectos. Las actividades se organizan con tareas, hitos y guías para que puedan continuar trabajando de forma autónoma.",
+    q: "¿Cuándo se hacen las 2 horas personalizadas?",
+    a: "Se agendan de forma individual con cada participante, después de las clases grupales y de común acuerdo. Te contactamos para coordinar los horarios.",
   },
   {
     q: "¿El curso es grabado o en vivo?",
-    a: "Las 24 horas del programa son en vivo. Los alumnos participan en las seis sesiones completas.",
+    a: "Las 12 horas grupales son en vivo, en cuatro sesiones de 3 horas. Las 2 horas personalizadas también son en vivo, con el instructor y de forma individual.",
   },
   {
-    q: "¿Por qué hay una pausa entre diciembre y enero?",
-    a: "Para evitar las fechas más cercanas a Navidad y Año Nuevo. No tendremos clases el 26 de diciembre ni el 2 de enero. Retomamos el 9 de enero de 2027.",
+    q: "¿Qué fechas tienen las clases?",
+    a: "Lunes 14, miércoles 16, lunes 21 y miércoles 23 de diciembre de 2026, de 7:00 a 10:00 p. m. (hora de Perú). El 25 de diciembre no hay clases.",
   },
   {
     q: "¿Mi aplicación quedará lista para usarse en mi empresa?",
