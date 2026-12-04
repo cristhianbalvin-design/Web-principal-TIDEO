@@ -65,11 +65,10 @@ export function ExcelAppSyllabus() {
         <CalendarOff className="h-5 w-5 shrink-0 text-academy" />
         <span>
           <strong className="text-foreground">
-            Durante las semanas de festividades no se programan clases el 26 de diciembre ni el 2 de
-            enero.
+            Las 4 clases grupales se concentran antes de Navidad; el 25 de diciembre no hay clases.
           </strong>{" "}
-          Puedes usar ese periodo para avanzar por tu cuenta, sin obligación de participar en
-          reuniones en esas fechas.
+          Las 2 horas personalizadas de cada alumno se agendan aparte, de común acuerdo, después de
+          la última clase.
         </span>
       </p>
     </Section>
