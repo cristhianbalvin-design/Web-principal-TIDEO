@@ -3,6 +3,29 @@ import { Section, PrimaryCta } from "@/components/excel-app-ia/shared";
 import { COURSE } from "@/content/powerbi-mantenimiento";
 import { waProps } from "./whatsapp";
 import instructorPhoto from "@/assets/instructor-cristhian-balvin.jpg";
+import {
+  CalendarDays,
+  Clock,
+  MapPin,
+  Monitor,
+  Wallet,
+  Tags,
+  CalendarX2,
+  Gauge,
+  Copy,
+  ClipboardList,
+  FileWarning,
+  Activity,
+  Timer,
+  Wrench,
+  AlertTriangle,
+  ListChecks,
+  BarChart3,
+  CircleDollarSign,
+  ArrowRight,
+  CheckCircle2,
+} from "lucide-react";
+import { DashboardPreview } from "./Dashboard";
 
 const indicators = [
   [
@@ -39,35 +62,106 @@ const faq = [
   ["¿Usaré datos de mi empresa?", "El curso utiliza una empresa ficticia y su carpeta de caso."],
   ["¿Dónde es?", "Sede por confirmar; se avisará a los inscritos."],
 ];
+const indicatorIcons = [
+  Activity,
+  Timer,
+  Wrench,
+  AlertTriangle,
+  ListChecks,
+  ClipboardList,
+  BarChart3,
+  CircleDollarSign,
+];
+const problems = [
+  {
+    icon: Tags,
+    title: "Códigos inconsistentes",
+    detail: "Fragmentan el historial y ocultan los equipos críticos.",
+  },
+  {
+    icon: CalendarX2,
+    title: "Fechas incorrectas",
+    detail: "Alteran las tendencias y el cumplimiento preventivo.",
+  },
+  {
+    icon: Gauge,
+    title: "Horómetros erróneos",
+    detail: "Distorsionan el MTBF y el costo por hora máquina.",
+  },
+  {
+    icon: Copy,
+    title: "Registros duplicados",
+    detail: "Inflan el número de fallas y los costos registrados.",
+  },
+  {
+    icon: ClipboardList,
+    title: "OT incompletas",
+    detail: "Ocultan trabajo pendiente y afectan el cálculo del backlog.",
+  },
+  {
+    icon: FileWarning,
+    title: "Costos como texto",
+    detail: "Impiden sumar correctamente el costo de mantenimiento.",
+  },
+];
 export function Hero() {
   return (
-    <Section>
-      <p className="text-sm font-semibold uppercase tracking-widest text-academy">{COURSE.name}</p>
-      <h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-        ¿Qué equipos están afectando más la disponibilidad y el costo de mantenimiento de tu flota?
-      </h1>
-      <p className="mt-7 text-lg text-muted-foreground">
-        Construye un dashboard de mantenimiento con Power BI e IA, desde un primer tablero manual
-        hasta una vista gerencial.
-      </p>
-      <p className="mt-5 font-medium">
-        {COURSE.dates} · {COURSE.mode} · S/ {COURSE.price} por persona
-      </p>
-      <p className="mt-2 text-sm text-muted-foreground">
-        {COURSE.schedule} · {COURSE.venue ?? "Sede por confirmar"}
-      </p>
-      <div className="mt-8 flex flex-wrap items-center gap-6">
-        <PrimaryCta>Quiero inscribirme</PrimaryCta>
-        <a
-          {...waProps("pregunta-proyecto")}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-academy underline"
-        >
-          Consultar por WhatsApp
-        </a>
+    <section id="hero" className="relative isolate overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-40 left-1/3 -z-10 h-[30rem] w-[42rem] max-w-full rounded-full bg-academy/15 blur-[120px]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-0 top-1/3 -z-10 h-80 w-80 rounded-full bg-amber/10 blur-[100px]"
+      />
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-14 lg:px-10">
+        <div className="min-w-0">
+          <p className="text-xs font-semibold uppercase tracking-widest text-academy">
+            {COURSE.name}
+          </p>
+          <h1 className="mt-6 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-5xl">
+            ¿Qué equipos están afectando más la disponibilidad y el costo de mantenimiento de tu
+            flota?
+          </h1>
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+            Construye un dashboard de mantenimiento con Power BI e IA, desde un primer tablero
+            manual hasta una vista gerencial.
+          </p>
+          <ul className="mt-7 flex flex-wrap gap-2 text-sm text-foreground/90">
+            {[
+              { icon: CalendarDays, label: COURSE.dates },
+              { icon: Clock, label: COURSE.schedule },
+              { icon: Monitor, label: COURSE.mode },
+              { icon: MapPin, label: COURSE.venue ?? "Sede por confirmar" },
+              { icon: Wallet, label: `S/ ${COURSE.price} por persona` },
+            ].map(({ icon: Icon, label }) => (
+              <li
+                key={label}
+                className="inline-flex items-center gap-2 rounded-lg border border-hairline bg-surface/60 px-3 py-2"
+              >
+                <Icon aria-hidden className="h-4 w-4 shrink-0 text-academy" />
+                <span>{label}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap items-center gap-6">
+            <PrimaryCta>
+              Quiero inscribirme <ArrowRight className="h-4 w-4" />
+            </PrimaryCta>
+            <a
+              {...waProps("pregunta-proyecto")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium text-academy underline underline-offset-4"
+            >
+              Consultar por WhatsApp
+            </a>
+          </div>
+        </div>
+        <DashboardPreview />
       </div>
-    </Section>
+    </section>
   );
 }
 
@@ -80,16 +174,11 @@ export function Problem() {
         description="Los registros de mantenimiento suelen necesitar revisión antes de construir indicadores."
       />
       <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {[
-          "Códigos inconsistentes",
-          "Fechas incorrectas",
-          "Horómetros erróneos",
-          "Registros duplicados",
-          "OT incompletas",
-          "Costos como texto",
-        ].map((x) => (
-          <div key={x} className="rounded-xl border border-hairline bg-surface/40 p-5">
-            {x}
+        {problems.map(({ icon: Icon, title, detail }) => (
+          <div key={title} className="rounded-2xl border border-hairline bg-surface/40 p-6">
+            <Icon aria-hidden className="h-5 w-5 text-academy" />
+            <h3 className="mt-4 font-semibold">{title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{detail}</p>
           </div>
         ))}
       </div>
@@ -101,13 +190,17 @@ export function Indicators() {
   return (
     <Section className="border-t border-hairline">
       <SectionHeader eyebrow="Indicadores" title="Mide lo que importa" />
-      <dl className="mt-10 grid gap-4 md:grid-cols-2">
-        {indicators.map(([k, v]) => (
-          <div key={k} className="rounded-xl border border-hairline p-5">
-            <dt className="font-semibold">{k}</dt>
-            <dd className="mt-2 text-sm text-muted-foreground">{v}</dd>
-          </div>
-        ))}
+      <dl className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {indicators.map(([k, v], index) => {
+          const Icon = indicatorIcons[index];
+          return (
+            <div key={k} className="rounded-xl border border-hairline p-5">
+              <Icon aria-hidden className="mb-4 h-5 w-5 text-academy" />
+              <dt className="font-semibold">{k}</dt>
+              <dd className="mt-2 text-sm text-muted-foreground">{v}</dd>
+            </div>
+          );
+        })}
       </dl>
     </Section>
   );
@@ -123,17 +216,29 @@ export function Program() {
       />
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         {COURSE.days.map((day) => (
-          <article key={day.title} className="rounded-2xl border border-hairline p-6">
+          <article
+            key={day.title}
+            className="rounded-2xl border border-hairline bg-surface/30 p-6 sm:p-8"
+          >
             <h3 className="text-xl font-semibold">{day.title}</h3>
             <p className="mt-2 text-sm text-academy">{day.method}</p>
-            <ul className="mt-5 space-y-4">
+            <ul className="mt-7">
               {day.blocks.map(([time, title]) => (
-                <li key={time}>
-                  <strong className="text-academy">{time}</strong> · {title}
+                <li
+                  key={time}
+                  className="grid grid-cols-[6.3rem_minmax(0,1fr)] gap-3 border-l border-academy/30 pb-6 pl-4 last:pb-0 sm:grid-cols-[7rem_minmax(0,1fr)]"
+                >
+                  <strong className="text-xs font-mono text-academy">{time}</strong>
+                  <span className="text-sm leading-relaxed">{title}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-sm text-muted-foreground">Cierre: {day.outcome}</p>
+            <div className="mt-7 rounded-xl border border-academy/25 bg-academy/10 p-4">
+              <p className="text-xs font-semibold uppercase tracking-widest text-academy">
+                Entregable del día
+              </p>
+              <p className="mt-2 text-sm leading-relaxed">{day.outcome}</p>
+            </div>
           </article>
         ))}
       </div>
@@ -199,13 +304,40 @@ export function Instructor() {
 export function Pricing() {
   return (
     <Section className="border-t border-hairline">
-      <SectionHeader
-        eyebrow="Inversión"
-        title={`S/ ${COURSE.price} por persona`}
-        description="¿Vienen varios de tu empresa? Escríbenos para coordinar la inscripción."
-      />
-      <div className="mt-7">
-        <PrimaryCta>Ir a inscripción</PrimaryCta>
+      <SectionHeader eyebrow="Inversión" title="Una experiencia práctica para tu flota" />
+      <div className="mt-10 grid gap-8 rounded-3xl border border-academy/30 bg-surface/40 p-7 shadow-2xl shadow-black/30 md:grid-cols-2 md:items-center sm:p-10">
+        <div>
+          <p className="text-sm text-muted-foreground">Inversión por persona</p>
+          <p className="mt-2 text-4xl font-semibold text-foreground sm:text-5xl">
+            S/ {COURSE.price}
+          </p>
+          <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
+            <li className="flex gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-academy" /> {COURSE.hours} horas
+              presenciales en 2 días
+            </li>
+            <li className="flex gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-academy" /> Proyecto final: caso y
+              presentación
+            </li>
+          </ul>
+        </div>
+        <div className="space-y-5">
+          <PrimaryCta>
+            Quiero inscribirme <ArrowRight className="h-4 w-4" />
+          </PrimaryCta>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            ¿Vienen varios de tu empresa? Escríbenos para coordinar la inscripción.
+          </p>
+          <a
+            {...waProps("pregunta-proyecto")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-medium text-academy hover:underline"
+          >
+            Consultar inscripción de empresa <ArrowRight className="h-4 w-4" />
+          </a>
+        </div>
       </div>
     </Section>
   );

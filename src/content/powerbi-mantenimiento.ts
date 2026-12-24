@@ -2,7 +2,7 @@ export const COURSE = {
   name: "Power BI con IA para Mantenimiento de Maquinaria Pesada",
   startDate: "2027-01-15",
   endDate: "2027-01-16",
-  dates: "viernes 15 y sábado 16 de enero de 2027",
+  dates: "Viernes 15 y sábado 16 de enero de 2027",
   schedule: "9:00 a 16:30",
   breaks: "Pausas: 10:30 y 15:15. Almuerzo: 12:45–13:45.",
   hours: 12,

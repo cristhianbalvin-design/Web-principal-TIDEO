@@ -81,7 +81,7 @@ export function LeadForm() {
         ) : (
           <form
             onSubmit={submit}
-            className="mt-8 grid gap-5 rounded-3xl border border-academy/30 bg-surface/40 p-6 sm:p-10"
+            className="mt-8 grid gap-5 rounded-3xl border border-academy/30 bg-surface/40 p-6 sm:grid-cols-2 sm:p-10"
           >
             <Honeypot value={website} onChange={setWebsite} />
             {(
@@ -165,7 +165,7 @@ export function LeadForm() {
                 Esta respuesta es informativa; no necesitas experiencia previa.
               </span>
             </label>
-            <label className="flex gap-3 text-sm">
+            <label className="flex gap-3 text-sm sm:col-span-2">
               <input
                 type="checkbox"
                 name="acepta_datos"
@@ -181,7 +181,7 @@ export function LeadForm() {
                 . *
               </span>
             </label>
-            <label className="flex gap-3 text-sm">
+            <label className="flex gap-3 text-sm sm:col-span-2">
               <input
                 type="checkbox"
                 name="acepta_comercial"
@@ -191,13 +191,13 @@ export function LeadForm() {
               Acepto recibir comunicaciones comerciales (opcional).
             </label>
             {error && (
-              <p role="alert" className="text-red-300">
+              <p role="alert" className="text-red-300 sm:col-span-2">
                 {error}
               </p>
             )}
             <button
               disabled={loading}
-              className="rounded-full bg-academy px-7 py-4 font-semibold text-background disabled:opacity-60"
+              className="rounded-full bg-academy px-7 py-4 font-semibold text-background disabled:opacity-60 sm:col-span-2"
             >
               {loading ? "Enviando…" : "Enviar inscripción"}
             </button>

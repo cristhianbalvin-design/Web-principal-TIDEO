@@ -14,6 +14,8 @@ import {
 } from "@/components/powerbi-mantenimiento/Sections";
 import { LeadForm } from "@/components/powerbi-mantenimiento/LeadForm";
 import { waProps } from "@/components/powerbi-mantenimiento/whatsapp";
+import { FamilyNav } from "@/components/powerbi-mantenimiento/FamilyNav";
+import { FloatingWhatsApp } from "@/components/powerbi-mantenimiento/FloatingWhatsApp";
 import { COURSE } from "@/content/powerbi-mantenimiento";
 import { captureOrigin } from "@/lib/whatsapp-origin";
 import { jsonLdScript } from "@/lib/site";
@@ -61,21 +63,7 @@ function Landing() {
   }, []);
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-academy/30">
-      <header className="border-b border-hairline">
-        <nav
-          aria-label="Navegación del curso"
-          className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-5"
-        >
-          <a href="/powerbi" className="font-semibold text-academy">
-            TIDEO Academy · Power BI
-          </a>
-          <div className="flex flex-wrap gap-5 text-sm">
-            <a href="#programa">Programa</a>
-            <a href="#inscripcion">Inscripción</a>
-            <a href="/powerbi/ia">Curso IA Agéntica</a>
-          </div>
-        </nav>
-      </header>
+      <FamilyNav />
       <main>
         <Hero />
         <Problem />
@@ -88,15 +76,7 @@ function Landing() {
         <Faq />
         <LeadForm />
       </main>
-      <a
-        {...waProps("flotante")}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Escríbenos por WhatsApp"
-        className="fixed bottom-5 right-5 z-50 rounded-full bg-[#25D366] px-5 py-3 font-semibold text-black shadow-lg"
-      >
-        WhatsApp
-      </a>
+      <FloatingWhatsApp />
       <Footer variant="subdomain" whatsapp={waProps("footer")} />
     </div>
   );
