@@ -22,7 +22,9 @@ import { Route as OperaIndexRouteImport } from './routes/opera/index'
 import { Route as OperaEliminacionDeDatosRouteImport } from './routes/opera/eliminacion-de-datos'
 import { Route as OperaMetalmecanicaRouteImport } from './routes/opera/metalmecanica'
 import { Route as OperaPrivacidadRouteImport } from './routes/opera/privacidad'
-import { Route as PowerbiIaIndexRouteImport } from './routes/powerbi-ia/index'
+import { Route as PowerbiIndexRouteImport } from './routes/powerbi/index'
+import { Route as PowerbiIaRouteImport } from './routes/powerbi/ia'
+import { Route as PowerbiMantenimientoRouteImport } from './routes/powerbi/mantenimiento'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -89,9 +91,19 @@ const OperaPrivacidadRoute = OperaPrivacidadRouteImport.update({
   path: '/opera/privacidad',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PowerbiIaIndexRoute = PowerbiIaIndexRouteImport.update({
-  id: '/powerbi-ia/',
-  path: '/powerbi-ia/',
+const PowerbiIndexRoute = PowerbiIndexRouteImport.update({
+  id: '/powerbi/',
+  path: '/powerbi/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PowerbiIaRoute = PowerbiIaRouteImport.update({
+  id: '/powerbi/ia',
+  path: '/powerbi/ia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PowerbiMantenimientoRoute = PowerbiMantenimientoRouteImport.update({
+  id: '/powerbi/mantenimiento',
+  path: '/powerbi/mantenimiento',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -109,7 +121,9 @@ export interface FileRoutesByFullPath {
   '/app-ia/': typeof AppIaIndexRoute
   '/guias/': typeof GuiasIndexRoute
   '/opera/': typeof OperaIndexRoute
-  '/powerbi-ia/': typeof PowerbiIaIndexRoute
+  '/powerbi/': typeof PowerbiIndexRoute
+  '/powerbi/ia': typeof PowerbiIaRoute
+  '/powerbi/mantenimiento': typeof PowerbiMantenimientoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -125,7 +139,9 @@ export interface FileRoutesByTo {
   '/app-ia': typeof AppIaIndexRoute
   '/guias': typeof GuiasIndexRoute
   '/opera': typeof OperaIndexRoute
-  '/powerbi-ia': typeof PowerbiIaIndexRoute
+  '/powerbi': typeof PowerbiIndexRoute
+  '/powerbi/ia': typeof PowerbiIaRoute
+  '/powerbi/mantenimiento': typeof PowerbiMantenimientoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -142,7 +158,9 @@ export interface FileRoutesById {
   '/app-ia/': typeof AppIaIndexRoute
   '/guias/': typeof GuiasIndexRoute
   '/opera/': typeof OperaIndexRoute
-  '/powerbi-ia/': typeof PowerbiIaIndexRoute
+  '/powerbi/': typeof PowerbiIndexRoute
+  '/powerbi/ia': typeof PowerbiIaRoute
+  '/powerbi/mantenimiento': typeof PowerbiMantenimientoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -160,7 +178,9 @@ export interface FileRouteTypes {
     | '/app-ia/'
     | '/guias/'
     | '/opera/'
-    | '/powerbi-ia/'
+    | '/powerbi/'
+    | '/powerbi/ia'
+    | '/powerbi/mantenimiento'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -176,7 +196,9 @@ export interface FileRouteTypes {
     | '/app-ia'
     | '/guias'
     | '/opera'
-    | '/powerbi-ia'
+    | '/powerbi'
+    | '/powerbi/ia'
+    | '/powerbi/mantenimiento'
   id:
     | '__root__'
     | '/'
@@ -192,7 +214,9 @@ export interface FileRouteTypes {
     | '/app-ia/'
     | '/guias/'
     | '/opera/'
-    | '/powerbi-ia/'
+    | '/powerbi/'
+    | '/powerbi/ia'
+    | '/powerbi/mantenimiento'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -209,7 +233,9 @@ export interface RootRouteChildren {
   AppIaIndexRoute: typeof AppIaIndexRoute
   GuiasIndexRoute: typeof GuiasIndexRoute
   OperaIndexRoute: typeof OperaIndexRoute
-  PowerbiIaIndexRoute: typeof PowerbiIaIndexRoute
+  PowerbiIndexRoute: typeof PowerbiIndexRoute
+  PowerbiIaRoute: typeof PowerbiIaRoute
+  PowerbiMantenimientoRoute: typeof PowerbiMantenimientoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -305,11 +331,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OperaPrivacidadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/powerbi-ia/': {
-      id: '/powerbi-ia/'
-      path: '/powerbi-ia'
-      fullPath: '/powerbi-ia/'
-      preLoaderRoute: typeof PowerbiIaIndexRouteImport
+    '/powerbi/': {
+      id: '/powerbi/'
+      path: '/powerbi'
+      fullPath: '/powerbi/'
+      preLoaderRoute: typeof PowerbiIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/powerbi/ia': {
+      id: '/powerbi/ia'
+      path: '/powerbi/ia'
+      fullPath: '/powerbi/ia'
+      preLoaderRoute: typeof PowerbiIaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/powerbi/mantenimiento': {
+      id: '/powerbi/mantenimiento'
+      path: '/powerbi/mantenimiento'
+      fullPath: '/powerbi/mantenimiento'
+      preLoaderRoute: typeof PowerbiMantenimientoRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -329,7 +369,9 @@ const rootRouteChildren: RootRouteChildren = {
   AppIaIndexRoute: AppIaIndexRoute,
   GuiasIndexRoute: GuiasIndexRoute,
   OperaIndexRoute: OperaIndexRoute,
-  PowerbiIaIndexRoute: PowerbiIaIndexRoute,
+  PowerbiIndexRoute: PowerbiIndexRoute,
+  PowerbiIaRoute: PowerbiIaRoute,
+  PowerbiMantenimientoRoute: PowerbiMantenimientoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
