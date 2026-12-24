@@ -52,12 +52,16 @@ describe("landingForHost", () => {
     expect(landingForHost(host)).toBe(landing);
   });
 
-  it.each(["www.tideo.tech", "tideo.tech", "otro.tideo.tech", "powerbi-ia.tideo.tech", "opera.tideo.tech.evil.com", ""])(
-    "%j es el sitio principal (null)",
-    (host) => {
-      expect(landingForHost(host)).toBeNull();
-    },
-  );
+  it.each([
+    "www.tideo.tech",
+    "tideo.tech",
+    "otro.tideo.tech",
+    "powerbi-ia.tideo.tech",
+    "opera.tideo.tech.evil.com",
+    "",
+  ])("%j es el sitio principal (null)", (host) => {
+    expect(landingForHost(host)).toBeNull();
+  });
 });
 
 describe("helpers de ruta", () => {

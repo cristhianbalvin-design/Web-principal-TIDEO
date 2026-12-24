@@ -1,7 +1,15 @@
 export interface FormState {
-  nombre: string; correo: string; whatsapp: string; cargo: string; empresa: string;
-  flota: string; paga: string; participantes: string; experiencia: string;
-  acepta_datos: boolean; acepta_comercial: boolean;
+  nombre: string;
+  correo: string;
+  whatsapp: string;
+  cargo: string;
+  empresa: string;
+  flota: string;
+  paga: string;
+  participantes: string;
+  experiencia: string;
+  acepta_datos: boolean;
+  acepta_comercial: boolean;
 }
 
 export function buildLeadNotes(form: FormState): string {

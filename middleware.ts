@@ -45,9 +45,13 @@ export default function middleware(request: Request) {
   const landing = landingForHost(hostname);
 
   // El dominio anterior y la URL histórica conservan toda la atribución.
-  if (!isStaticAsset(url.pathname) &&
-      (hostname === "powerbi-ia.tideo.tech" || hostname === "www.powerbi-ia.tideo.tech" ||
-       (hostname === "www.tideo.tech" && (url.pathname === "/powerbi-ia" || url.pathname === "/powerbi-ia/")))) {
+  if (
+    !isStaticAsset(url.pathname) &&
+    (hostname === "powerbi-ia.tideo.tech" ||
+      hostname === "www.powerbi-ia.tideo.tech" ||
+      (hostname === "www.tideo.tech" &&
+        (url.pathname === "/powerbi-ia" || url.pathname === "/powerbi-ia/")))
+  ) {
     return Response.redirect(`https://powerbi.tideo.tech/ia${url.search}`, 308);
   }
 

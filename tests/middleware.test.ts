@@ -203,14 +203,23 @@ describe("subdominios (comportamiento existente)", () => {
     expect(rewriteTarget(res)).toBe("https://powerbi.tideo.tech/powerbi");
   });
 
-  it.each([["powerbi-ia.tideo.tech", "/"], ["www.powerbi-ia.tideo.tech", "/otra/ruta"], ["www.tideo.tech", "/powerbi-ia"]])("redirige %s%s conservando todo el query", (host, path) => {
+  it.each([
+    ["powerbi-ia.tideo.tech", "/"],
+    ["www.powerbi-ia.tideo.tech", "/otra/ruta"],
+    ["www.tideo.tech", "/powerbi-ia"],
+  ])("redirige %s%s conservando todo el query", (host, path) => {
     const query = "?utm_source=meta&utm_campaign=a%20b&fbclid=abc&x=1&x=2";
     const res = middleware(req(path + query, BROWSER_ACCEPT, host));
     expect(res.status).toBe(308);
     expect(res.headers.get("location")).toBe(`https://powerbi.tideo.tech/ia${query}`);
   });
 
-  it.each(["/robots.txt", "/sitemap.xml", "/assets/app.js"])("deja pasar %s en el host anterior", path => {
-    expect(isPassThrough(middleware(req(path, BROWSER_ACCEPT, "powerbi-ia.tideo.tech")))).toBe(true);
-  });
+  it.each(["/robots.txt", "/sitemap.xml", "/assets/app.js"])(
+    "deja pasar %s en el host anterior",
+    (path) => {
+      expect(isPassThrough(middleware(req(path, BROWSER_ACCEPT, "powerbi-ia.tideo.tech")))).toBe(
+        true,
+      );
+    },
+  );
 });

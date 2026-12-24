@@ -311,7 +311,12 @@ export function SelectedWork({ onDiagnostic }: { onDiagnostic?: () => void }) {
                       {c.cta}
                     </AccentButton>
                     {c.slug === "datos-bi" && (
-                      <a href={powerbiUrl("home_card_mantenimiento", "mantenimiento")} className="px-1 py-1 text-xs text-muted-foreground hover:text-foreground">Curso Power BI para mantenimiento</a>
+                      <a
+                        href={powerbiUrl("home_card_mantenimiento", "mantenimiento")}
+                        className="px-1 py-1 text-xs text-muted-foreground hover:text-foreground"
+                      >
+                        Curso Power BI para mantenimiento
+                      </a>
                     )}
                     {c.extra && (
                       <a

@@ -47,7 +47,8 @@ export function trackPageView() {
 
 /** Alguien envió un formulario con éxito. `source` identifica cuál (sin datos personales). */
 export function trackLead(
-  source: "contacto" | "diagnostico" | "opera" | "powerbi_ia" | "excel_app_ia" | "powerbi_mantenimiento",
+  source:
+    "contacto" | "diagnostico" | "opera" | "powerbi_ia" | "excel_app_ia" | "powerbi_mantenimiento",
 ) {
   track("Lead", { content_name: source });
 }
@@ -56,7 +57,10 @@ export function trackLead(
  * Clic en un botón de WhatsApp (intención de contacto, sin datos personales).
  * `button` dice qué botón fue y `origin` de dónde llegó la visita (ver lib/whatsapp-origin).
  */
-export function trackContact(source: "excel_app_ia" | "powerbi_mantenimiento", detail?: { button: string; origin: string }) {
+export function trackContact(
+  source: "excel_app_ia" | "powerbi_mantenimiento",
+  detail?: { button: string; origin: string },
+) {
   track("Contact", {
     content_name: source,
     content_category: "whatsapp",

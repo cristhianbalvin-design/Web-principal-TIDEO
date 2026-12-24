@@ -29,10 +29,20 @@ function mainText(html: string) {
 
 describe.skipIf(!hasBuild)("HTML prerenderizado", () => {
   it("prerenderiza los tres cursos y sus metadatos", () => {
-    for (const file of ["powerbi/index.html", "powerbi/ia/index.html", "powerbi/mantenimiento/index.html"]) expect(existsSync(new URL(file, dist))).toBe(true);
+    for (const file of [
+      "powerbi/index.html",
+      "powerbi/ia/index.html",
+      "powerbi/mantenimiento/index.html",
+    ])
+      expect(existsSync(new URL(file, dist))).toBe(true);
     const html = page("powerbi/mantenimiento/index.html");
-    const course = jsonLd(html).find(d => d["@type"] === "Course");
-    expect(course.hasCourseInstance).toMatchObject({ courseMode: "Onsite", startDate: "2027-01-15", endDate: "2027-01-16", courseWorkload: "PT12H" });
+    const course = jsonLd(html).find((d) => d["@type"] === "Course");
+    expect(course.hasCourseInstance).toMatchObject({
+      courseMode: "Onsite",
+      startDate: "2027-01-15",
+      endDate: "2027-01-16",
+      courseWorkload: "PT12H",
+    });
     expect(course.hasCourseInstance.location).toBeUndefined();
     expect(course.offers).toMatchObject({ price: 650, priceCurrency: "PEN" });
     expect(html).toContain("Datos ficticios del caso");
