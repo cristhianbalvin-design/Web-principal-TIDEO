@@ -3,7 +3,7 @@
  *
  * El conjunto de datos "TIDEO Tech & Strategy" vive en el portafolio comercial de Meta.
  * El código base se inyecta en el <head> desde __root.tsx, así que cubre todas las páginas
- * (www.tideo.tech y las landings opera., powerbi-ia. y app-ia.tideo.tech comparten app).
+ * (www.tideo.tech y las landings opera., powerbi. y app-ia.tideo.tech comparten app).
  *
  * Reglas de privacidad: los eventos se envían SIN datos personales (nada del contenido de
  * los formularios). Si se cambia esto, hay que actualizar /privacidad.
@@ -47,7 +47,7 @@ export function trackPageView() {
 
 /** Alguien envió un formulario con éxito. `source` identifica cuál (sin datos personales). */
 export function trackLead(
-  source: "contacto" | "diagnostico" | "opera" | "powerbi_ia" | "excel_app_ia",
+  source: "contacto" | "diagnostico" | "opera" | "powerbi_ia" | "excel_app_ia" | "powerbi_mantenimiento",
 ) {
   track("Lead", { content_name: source });
 }
@@ -56,7 +56,7 @@ export function trackLead(
  * Clic en un botón de WhatsApp (intención de contacto, sin datos personales).
  * `button` dice qué botón fue y `origin` de dónde llegó la visita (ver lib/whatsapp-origin).
  */
-export function trackContact(source: "excel_app_ia", detail?: { button: string; origin: string }) {
+export function trackContact(source: "excel_app_ia" | "powerbi_mantenimiento", detail?: { button: string; origin: string }) {
   track("Contact", {
     content_name: source,
     content_category: "whatsapp",

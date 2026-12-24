@@ -7,7 +7,7 @@
  *   npm run indexnow -- <url> ... → envía solo esas URLs
  *
  * La clave vive en public/<clave>.txt y se publica en la raíz de cada host
- * (www, opera y powerbi-ia sirven los mismos archivos estáticos).
+ * (www, opera y powerbi sirven los mismos archivos estáticos).
  * Protocolo: https://www.indexnow.org/documentation
  */
 import { readFileSync, readdirSync } from "node:fs";

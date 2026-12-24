@@ -24,7 +24,7 @@ export type LandingHost = {
 
 export const LANDING_HOSTS: readonly LandingHost[] = [
   { host: "opera.tideo.tech", path: "/opera" },
-  { host: "powerbi-ia.tideo.tech", path: "/powerbi-ia" },
+  { host: "powerbi.tideo.tech", path: "/powerbi" },
   { host: "app-ia.tideo.tech", path: "/app-ia" },
 ];
 

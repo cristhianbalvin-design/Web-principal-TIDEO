@@ -142,7 +142,7 @@ const services: Service[] = [
     color: "var(--color-labs)",
     slug: "datos-bi",
     cta: "Cuéntanos tu caso",
-    extra: { label: "Ver programa Power BI + IA", href: powerbiUrl("home_card_powerbi") },
+    extra: { label: "Ver programa Power BI + IA", href: powerbiUrl("home_card_powerbi", "ia") },
   },
   {
     n: "06",
@@ -310,6 +310,9 @@ export function SelectedWork({ onDiagnostic }: { onDiagnostic?: () => void }) {
                     <AccentButton color={c.color} href={`/contacto?servicio=${c.slug}`}>
                       {c.cta}
                     </AccentButton>
+                    {c.slug === "datos-bi" && (
+                      <a href={powerbiUrl("home_card_mantenimiento", "mantenimiento")} className="px-1 py-1 text-xs text-muted-foreground hover:text-foreground">Curso Power BI para mantenimiento</a>
+                    )}
                     {c.extra && (
                       <a
                         href={c.extra.href}

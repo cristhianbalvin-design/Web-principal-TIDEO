@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import isotipo from "@/assets/tideo-isotipo.png";
 
 const navLinks = [
+  { href: "/powerbi", label: "Cursos Power BI" },
+  { href: "/powerbi/mantenimiento", label: "Mantenimiento" },
   { href: "#niveles", label: "3 Niveles de IA" },
   { href: "#aprendizaje", label: "Qué aprenderás" },
   { href: "#temario", label: "Programa" },

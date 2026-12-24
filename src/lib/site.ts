@@ -96,7 +96,7 @@ export function jsonLdScript(data: unknown) {
 }
 
 export const OPERA_URL = "https://opera.tideo.tech/";
-export const POWERBI_URL = "https://powerbi-ia.tideo.tech/";
+export const POWERBI_URL = "https://powerbi.tideo.tech/";
 /** AI Business Builder · Nivel 1 — "De Excel a tu Propia App con IA". */
 export const EXCEL_APP_URL = "https://app-ia.tideo.tech/";
 
@@ -119,8 +119,8 @@ export function operaUrl(campaign: string, path = ""): string {
 }
 
 /** Enlace al programa Power BI + IA con UTM por ubicación. */
-export function powerbiUrl(campaign: string): string {
-  return trackedUrl(POWERBI_URL, "", campaign);
+export function powerbiUrl(campaign: string, path = ""): string {
+  return trackedUrl(POWERBI_URL, path, campaign);
 }
 
 /** Enlace al curso "De Excel a tu Propia App con IA" con UTM por ubicación. */

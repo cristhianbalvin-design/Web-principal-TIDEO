@@ -16,7 +16,8 @@ describe("enlaces con UTM entre subdominios", () => {
   });
 
   it("powerbiUrl apunta al subdominio de Power BI", () => {
-    expect(powerbiUrl("x")).toMatch(/^https:\/\/powerbi-ia\.tideo\.tech\/\?/);
+    expect(powerbiUrl("x")).toMatch(/^https:\/\/powerbi\.tideo\.tech\/\?/);
+    expect(new URL(powerbiUrl("curso", "mantenimiento")).pathname).toBe("/mantenimiento");
   });
 
   it("trackedUrl no pisa la ruta base", () => {
