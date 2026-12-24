@@ -12,6 +12,10 @@ export const COURSE = {
   certificate: "Certificado de TIDEO Tech & Strategy",
   venue: null as string | null,
   mode: "Presencial",
+  promise: {
+    start: "El primer día construyes tu tablero a mano.",
+    end: "El último día lo haces de 0 a 100, 100% con IA.",
+  },
   days: [
     {
       title: "Día 1 · De los datos al modelo",
@@ -25,18 +29,22 @@ export const COURSE = {
       outcome: "Primer dashboard hecho a mano y modelo limpio, relacionado y auditado.",
     },
     {
-      title: "Día 2 · De los KPIs al dashboard gerencial",
+      title: "Día 2 · Tu tablero de 0 a 100, 100% con IA",
       method: "Asistente avanzado → coworker → operador",
       blocks: [
         ["9:00–10:30", "KPIs y DAX con IA, validados con cálculo manual"],
         ["10:45–12:45", "Dashboard de mantenimiento: tendencias, ranking, Pareto y storytelling"],
         [
           "13:45–15:15",
-          "IA como coworker y operador: PBIP, documentación y optimización de DAX; demostración guiada de agentes y MCP con supervisión humana",
+          "Reto final 0 a 100: datos, modelo y medidas con IA, trabajando con PBIP y una demostración guiada de agentes y MCP",
         ],
-        ["15:30–16:30", "Caso final y presentación"],
+        [
+          "15:30–16:30",
+          "Reto final 0 a 100: tablero, auditoría y presentación. Tú diriges y validas; la IA construye",
+        ],
       ],
-      outcome: "Dashboard integral de flota auditado con IA.",
+      outcome:
+        "Dashboard integral de flota construido de 0 a 100 con IA, validado por ti y listo para presentar.",
     },
   ],
 } as const;
@@ -47,7 +55,8 @@ export const COURSES = [
     path: "mantenimiento",
     status: "Inscripciones abiertas",
     detail: `${COURSE.dates} · ${COURSE.mode} · S/ ${COURSE.price}`,
-    audience: "Personal de mantenimiento que quiere partir de un primer tablero hecho a mano.",
+    audience:
+      "Para personal de mantenimiento: empiezas con un tablero hecho a mano y terminas haciéndolo de 0 a 100, 100% con IA.",
     startDate: COURSE.startDate,
   },
   {
