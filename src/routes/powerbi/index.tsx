@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Footer } from "@/components/site/Footer";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import { Section } from "@/components/excel-app-ia/shared";
-import { COURSES } from "@/content/powerbi-mantenimiento";
+import { coursesForCatalog } from "@/content/powerbi-mantenimiento";
 
 export const Route = createFileRoute("/powerbi/")({
   component: Catalog,
@@ -13,12 +13,14 @@ export const Route = createFileRoute("/powerbi/")({
 });
 
 function Catalog() {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const courses = coursesForCatalog(today);
   return <div className="min-h-screen bg-background text-foreground">
     <main>
       <Section>
         <a href="https://www.tideo.tech/" className="text-sm text-academy">TIDEO Academy</a>
         <div className="mt-12"><SectionHeader eyebrow="Formación aplicada" title="Cursos de Power BI con IA" description="Elige el camino que mejor se adapte a tu experiencia y a los retos de tu trabajo." /></div>
-        <div className="mt-12 grid gap-6 md:grid-cols-2">{COURSES.map(course => <article key={course.path} className="rounded-3xl border border-academy/30 bg-surface/40 p-7 sm:p-10">
+        <div className="mt-12 grid gap-6 md:grid-cols-2">{courses.map(course => <article key={course.path} className="rounded-3xl border border-academy/30 bg-surface/40 p-7 sm:p-10">
           <p className="text-sm font-semibold text-academy">{course.status}</p>
           <h2 className="mt-4 text-2xl font-semibold">{course.name}</h2>
           {course.detail && <p className="mt-4 text-muted-foreground">{course.detail}</p>}

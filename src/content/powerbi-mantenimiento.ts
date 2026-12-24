@@ -29,3 +29,10 @@ export const COURSES = [
   { name: COURSE.name, path: "mantenimiento", status: "Inscripciones abiertas", detail: `${COURSE.dates} · ${COURSE.mode} · S/ ${COURSE.price}`, audience: "Personal de mantenimiento que quiere partir de un primer tablero hecho a mano.", startDate: COURSE.startDate },
   { name: "Power BI + IA Agéntica", path: "ia", status: "Próximas fechas por anunciar", detail: "", audience: "Para quien ya maneja Power BI o Excel avanzado.", startDate: null },
 ] as const;
+
+/** La URL se conserva para la siguiente edición, sin anunciar una fecha ya finalizada. */
+export function coursesForCatalog(today: string) {
+  return COURSES.map(course => course.path === "mantenimiento" && today > COURSE.endDate
+    ? { ...course, status: "Próximas fechas por anunciar", detail: "", startDate: null }
+    : course);
+}
