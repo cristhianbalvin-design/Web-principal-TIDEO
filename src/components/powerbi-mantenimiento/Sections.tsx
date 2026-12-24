@@ -61,6 +61,10 @@ const faq = [
   ["¿Puede inscribirme mi empresa?", "Sí, aceptamos inscripciones de personas y empresas."],
   ["¿Usaré datos de mi empresa?", "El curso utiliza una empresa ficticia y su carpeta de caso."],
   ["¿Dónde es?", "Sede por confirmar; se avisará a los inscritos."],
+  [
+    "¿Entregan certificado?",
+    `Sí. Al culminar el curso recibes un ${COURSE.certificate.replace(/^Certificado/, "certificado")}.`,
+  ],
 ];
 const indicatorIcons = [
   Activity,
@@ -295,6 +299,7 @@ export function Instructor() {
             complejas en dashboards interactivos y modelos de decisión, lidera la integración de
             agentes y modelos de IA en flujos reales de trabajo en TIDEO.
           </p>
+          <p className="mt-4 text-sm font-medium text-academy">{COURSE.certificate}</p>
         </div>
       </div>
     </Section>
@@ -319,6 +324,9 @@ export function Pricing() {
             <li className="flex gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-academy" /> Proyecto final: caso y
               presentación
+            </li>
+            <li className="flex gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-academy" /> {COURSE.certificate}
             </li>
           </ul>
         </div>

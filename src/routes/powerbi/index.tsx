@@ -49,9 +49,10 @@ function Catalog() {
                 <p className="mt-5 text-sm text-muted-foreground">{course.audience}</p>
                 <a
                   className="mt-auto inline-flex self-start pt-8 font-semibold text-academy hover:underline"
-                  href={`/powerbi/${course.path}`}
+                  href={`/powerbi/${course.path}${course.path === "agentica" ? "#inscripcion" : ""}`}
                 >
-                  Conocer el curso →
+                  {course.path === "agentica" ? "Unirme a la lista de espera" : "Conocer el curso"}{" "}
+                  →
                 </a>
               </article>
             ))}

@@ -48,6 +48,9 @@ export function PowerBiHero() {
 
           {/* Quick metadata badge list */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs md:text-sm text-muted-foreground">
+            <span className="inline-flex items-center rounded-md border border-academy/30 bg-academy/10 px-3 py-1 text-academy">
+              Próximas fechas por anunciar
+            </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface/60 border border-hairline">
               <span className="w-1.5 h-1.5 rounded-full bg-academy" />
               12 horas de clase
@@ -68,7 +71,7 @@ export function PowerBiHero() {
               href="#inscripcion"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-academy px-8 py-4 text-base font-semibold text-background hover:bg-academy/90 transition-all duration-200 shadow-[0_0_30px_-6px_rgba(249,115,22,0.6)] hover:shadow-[0_0_40px_-4px_rgba(249,115,22,0.8)]"
             >
-              Quiero dominar Power BI + IA Agéntica
+              Unirme a la lista de espera
               <ArrowRight className="w-4 h-4" />
             </a>
             <a

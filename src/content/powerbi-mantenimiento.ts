@@ -7,6 +7,7 @@ export const COURSE = {
   breaks: "Pausas: 10:30 y 15:15. Almuerzo: 12:45–13:45.",
   hours: 12,
   price: 650,
+  certificate: "Certificado de TIDEO Tech & Strategy",
   venue: null as string | null,
   mode: "Presencial",
   days: [

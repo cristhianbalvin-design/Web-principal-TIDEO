@@ -20,6 +20,7 @@ import { PowerBiInstructor } from "@/components/powerbi-ia/PowerBiInstructor";
 import { PowerBiFaq } from "@/components/powerbi-ia/PowerBiFaq";
 import { PowerBiLeadForm } from "@/components/powerbi-ia/PowerBiLeadForm";
 import { PowerBiFloatingWhatsApp } from "@/components/powerbi-ia/PowerBiFloatingWhatsApp";
+import { AGENTICA_WHATSAPP_URL } from "@/components/powerbi-ia/whatsapp";
 
 export const Route = createFileRoute("/powerbi/agentica")({
   component: PowerBiIaLanding,
@@ -87,7 +88,7 @@ function PowerBiIaLanding() {
           {/* 6. Programa (4 sesiones de 3h) */}
           <PowerBiProgramSessions />
 
-          {/* 7. Inversión y fechas (descuento lanzamiento & countdown) */}
+          {/* 7. Próxima edición y formato */}
           <PowerBiPricingDates />
 
           {/* 8. Herramientas del curso */}
@@ -120,7 +121,7 @@ function PowerBiIaLanding() {
       <PowerBiFloatingWhatsApp />
 
       {/* Footer */}
-      <Footer variant="subdomain" />
+      <Footer variant="subdomain" whatsapp={{ href: AGENTICA_WHATSAPP_URL }} />
     </div>
   );
 }

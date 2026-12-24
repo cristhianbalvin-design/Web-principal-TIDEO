@@ -28,6 +28,19 @@ function mainText(html: string) {
 }
 
 describe.skipIf(!hasBuild)("HTML prerenderizado", () => {
+  it("agentica es lista de espera: sin fechas, precios ni cupos de la edición anterior", () => {
+    const text = mainText(page("powerbi/agentica/index.html"));
+    expect(text).toContain("Próximas fechas por anunciar");
+    expect(text).toContain("Unirme a la lista de espera");
+    expect(text).not.toMatch(/octubre|setiembre|S\/ ?\d|cupos|19:00/i);
+  });
+
+  it("mantenimiento informa el certificado", () => {
+    expect(mainText(page("powerbi/mantenimiento/index.html"))).toContain(
+      "Certificado de TIDEO Tech & Strategy",
+    );
+  });
+
   it("prerenderiza los tres cursos y sus metadatos", () => {
     for (const file of [
       "powerbi/index.html",
