@@ -1,11 +1,7 @@
 import { useState, useRef } from "react";
 import { FocusCards } from "@/components/ui/focus-cards";
 import { SectionHeader } from "./SectionHeader";
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { excelAppUrl, operaUrl, powerbiUrl } from "@/lib/site";
 import type { CSSProperties } from "react";
 
@@ -142,7 +138,10 @@ const services: Service[] = [
     color: "var(--color-labs)",
     slug: "datos-bi",
     cta: "Cuéntanos tu caso",
-    extra: { label: "Ver programa Power BI + IA", href: powerbiUrl("home_card_powerbi") },
+    extra: {
+      label: "Ver programa Power BI + IA",
+      href: powerbiUrl("home_card_powerbi", "agentica"),
+    },
   },
   {
     n: "06",
@@ -167,7 +166,8 @@ const services: Service[] = [
     rubro: "Emprendedores, startups y áreas que quieren validar antes de invertir",
     enfoque:
       "Definimos el alcance, construimos la versión mínima que se puede probar con usuarios reales y medimos antes de escalar.",
-    impact: "Una herramienta funcionando en semanas, con datos reales para decidir el siguiente paso.",
+    impact:
+      "Una herramienta funcionando en semanas, con datos reales para decidir el siguiente paso.",
     color: "var(--color-amber)",
     slug: "mvp",
     cta: "Cuéntanos tu idea",
@@ -310,6 +310,14 @@ export function SelectedWork({ onDiagnostic }: { onDiagnostic?: () => void }) {
                     <AccentButton color={c.color} href={`/contacto?servicio=${c.slug}`}>
                       {c.cta}
                     </AccentButton>
+                    {c.slug === "datos-bi" && (
+                      <a
+                        href={powerbiUrl("home_card_mantenimiento", "mantenimiento")}
+                        className="px-1 py-1 text-xs text-muted-foreground hover:text-foreground"
+                      >
+                        Curso Power BI para mantenimiento
+                      </a>
+                    )}
                     {c.extra && (
                       <a
                         href={c.extra.href}
@@ -356,13 +364,7 @@ export function SelectedWork({ onDiagnostic }: { onDiagnostic?: () => void }) {
       <Dialog open={videoOpen} onOpenChange={handleCloseVideo}>
         <DialogContent className="max-w-3xl p-0 overflow-hidden border-hairline bg-black">
           <DialogTitle className="sr-only">Demo Tideo</DialogTitle>
-          <video
-            ref={videoRef}
-            src={VIDEO_SRC}
-            controls
-            autoPlay
-            className="w-full aspect-video"
-          />
+          <video ref={videoRef} src={VIDEO_SRC} controls autoPlay className="w-full aspect-video" />
         </DialogContent>
       </Dialog>
     </section>

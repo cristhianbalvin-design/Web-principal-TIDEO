@@ -28,6 +28,38 @@ function mainText(html: string) {
 }
 
 describe.skipIf(!hasBuild)("HTML prerenderizado", () => {
+  it("agentica es lista de espera: sin fechas, precios ni cupos de la edición anterior", () => {
+    const text = mainText(page("powerbi/agentica/index.html"));
+    expect(text).toContain("Próximas fechas por anunciar");
+    expect(text).toContain("Unirme a la lista de espera");
+    expect(text).not.toMatch(/octubre|setiembre|S\/ ?\d|cupos|19:00/i);
+  });
+
+  it("mantenimiento informa el certificado", () => {
+    expect(mainText(page("powerbi/mantenimiento/index.html"))).toContain(
+      "Certificado de TIDEO Tech & Strategy",
+    );
+  });
+
+  it("prerenderiza los tres cursos y sus metadatos", () => {
+    for (const file of [
+      "powerbi/index.html",
+      "powerbi/agentica/index.html",
+      "powerbi/mantenimiento/index.html",
+    ])
+      expect(existsSync(new URL(file, dist))).toBe(true);
+    const html = page("powerbi/mantenimiento/index.html");
+    const course = jsonLd(html).find((d) => d["@type"] === "Course");
+    expect(course.hasCourseInstance).toMatchObject({
+      courseMode: "Onsite",
+      startDate: "2027-01-15",
+      endDate: "2027-01-16",
+      courseWorkload: "PT12H",
+    });
+    expect(course.hasCourseInstance.location).toBeUndefined();
+    expect(course.offers).toMatchObject({ price: 650, priceCurrency: "PEN" });
+    expect(html).toContain("Datos ficticios del caso");
+  });
   it("la home declara idioma, canonical, og:image absoluta y og:type", () => {
     const html = page("index.html");
     expect(html).toMatch(/<html[^>]*lang="es"/);
@@ -107,7 +139,9 @@ describe.skipIf(!hasBuild)("HTML prerenderizado", () => {
     ["nosotros/index.html", "https://www.tideo.tech/nosotros"],
     ["privacidad/index.html", "https://www.tideo.tech/privacidad"],
     ["opera/index.html", "https://opera.tideo.tech/"],
-    ["powerbi-ia/index.html", "https://powerbi-ia.tideo.tech/"],
+    ["powerbi/index.html", "https://powerbi-ia.tideo.tech/"],
+    ["powerbi/agentica/index.html", "https://powerbi-ia.tideo.tech/agentica"],
+    ["powerbi/mantenimiento/index.html", "https://powerbi-ia.tideo.tech/mantenimiento"],
     ["app-ia/index.html", "https://app-ia.tideo.tech/"],
   ])("%s tiene un único canonical %s", (file, href) => {
     const canonicals = [...page(file).matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(
@@ -130,7 +164,8 @@ describe.skipIf(!hasBuild)("HTML prerenderizado", () => {
     "privacidad/index.html",
     "opera/index.html",
     "opera/metalmecanica/index.html",
-    "powerbi-ia/index.html",
+    "powerbi/agentica/index.html",
+    "powerbi/mantenimiento/index.html",
     "404.html",
   ])("%s carga el Píxel de Meta una sola vez dentro del head", (file) => {
     const html = page(file);
@@ -147,7 +182,8 @@ describe.skipIf(!hasBuild)("HTML prerenderizado", () => {
     "privacidad/index.html",
     "opera/index.html",
     "opera/metalmecanica/index.html",
-    "powerbi-ia/index.html",
+    "powerbi/agentica/index.html",
+    "powerbi/mantenimiento/index.html",
     "404.html",
   ])("%s lleva la etiqueta de verificación de dominio de Meta dentro del head", (file) => {
     const head = page(file).match(/<head>([\s\S]*?)<\/head>/)?.[1] ?? "";

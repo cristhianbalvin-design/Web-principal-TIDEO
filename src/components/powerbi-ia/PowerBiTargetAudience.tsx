@@ -88,7 +88,7 @@ export function PowerBiTargetAudience() {
                 href="#inscripcion"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-academy hover:underline"
               >
-                Inscribirme al curso <ArrowRight className="w-3.5 h-3.5" />
+                Unirme a la lista de espera <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
@@ -137,8 +137,8 @@ export function PowerBiTargetAudience() {
 
             <div className="mt-8 pt-6 border-t border-hairline/60 bg-background/50 rounded-xl p-4 border border-hairline text-xs text-muted-foreground">
               <strong className="text-foreground">Recomendación honesta:</strong> Si partes desde
-              cero, te recomendamos primero llevar un curso introductorio básico y luego inscribirte
-              aquí para actualizar tu metodología al estándar con IA.
+              cero, te recomendamos primero llevar un curso introductorio básico y después
+              considerar este programa para actualizar tu metodología al estándar con IA.
             </div>
           </div>
         </div>

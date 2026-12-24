@@ -44,13 +44,28 @@ export default function middleware(request: Request) {
   const url = new URL(request.url);
   const landing = landingForHost(hostname);
 
+  // La URL histórica de www conduce al catálogo y conserva la atribución.
+  if (
+    hostname === "www.tideo.tech" &&
+    (url.pathname === "/powerbi-ia" || url.pathname === "/powerbi-ia/")
+  ) {
+    return Response.redirect(`https://powerbi-ia.tideo.tech/${url.search}`, 308);
+  }
+  // El prefijo anterior en el propio subdominio también conduce a su raíz.
+  if (
+    (hostname === "powerbi-ia.tideo.tech" || hostname === "www.powerbi-ia.tideo.tech") &&
+    (url.pathname === "/powerbi-ia" || url.pathname === "/powerbi-ia/")
+  ) {
+    return Response.redirect(new URL(`/${url.search}`, request.url), 308);
+  }
+
   // Versión Markdown de la home, enlazable desde llms.txt.
   if (!landing && url.pathname === "/index.md") {
     return markdown(HOME_MARKDOWN, 200);
   }
 
   if (!isStaticAsset(url.pathname)) {
-    // En el subdominio, /opera/… (o /powerbi-ia/…) es la misma página que su URL limpia:
+    // En el subdominio, /opera/… (o /powerbi/…) es la misma página que su URL limpia:
     // redirigir evita URLs duplicadas (p. ej. opera.tideo.tech/opera/metalmecanica).
     if (landing && isUnderLanding(landing, url.pathname)) {
       const clean = fromLandingPath(landing, url.pathname);

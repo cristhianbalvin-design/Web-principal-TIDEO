@@ -31,7 +31,7 @@ const subdomainLinks: FooterLink[] = [
   { label: "TIDEO Tech & Strategy", href: `${SITE_URL}/` },
   { label: "OPERA (ERP)", href: OPERA_URL },
   { label: "ERP para metalmecánica", href: `${OPERA_URL}metalmecanica` },
-  { label: "Power BI + IA", href: POWERBI_URL },
+  { label: "Cursos de Power BI", href: POWERBI_URL },
   { label: "De Excel a tu App con IA", href: EXCEL_APP_URL },
   { label: "Guías", href: `${SITE_URL}/guias` },
   { label: "Nosotros", href: `${SITE_URL}/nosotros` },

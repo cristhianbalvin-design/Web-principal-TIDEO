@@ -44,8 +44,8 @@ describe("landingForHost", () => {
   it.each([
     ["opera.tideo.tech", "/opera"],
     ["www.opera.tideo.tech", "/opera"],
-    ["powerbi-ia.tideo.tech", "/powerbi-ia"],
-    ["www.powerbi-ia.tideo.tech", "/powerbi-ia"],
+    ["powerbi-ia.tideo.tech", "/powerbi"],
+    ["www.powerbi-ia.tideo.tech", "/powerbi"],
     ["app-ia.tideo.tech", "/app-ia"],
     ["www.app-ia.tideo.tech", "/app-ia"],
   ])("%s → %s", (host, landing) => {

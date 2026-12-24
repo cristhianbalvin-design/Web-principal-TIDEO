@@ -74,9 +74,22 @@ export function getAttribution(): Attribution {
   }
 }
 
-/** Solo utm_campaign viaja como campo propio al CRM; el resto va en notas. */
-function attributionNote(a: Attribution): string {
+/** El ERP solo guarda la campaña si recibe el ID de una suya (camp_…); otro texto lo descarta. */
+const isErpCampaignId = (campaign?: string) => /^camp_/.test(campaign ?? "");
+
+/**
+ * Campaña del lead: el ID del ERP que traiga el enlace; si no, la del formulario; y si el
+ * formulario no define ninguna, el texto del UTM.
+ */
+export function resolveCampaign(a: Attribution, formCampaign?: string): string {
+  if (isErpCampaignId(a.campaign)) return a.campaign as string;
+  return formCampaign || a.campaign || "Pendiente";
+}
+
+/** UTM que el CRM no guarda en un campo propio: van en notas para no perderlos. */
+export function attributionNote(a: Attribution): string {
   const parts = [
+    a.campaign && !isErpCampaignId(a.campaign) && `utm_campaign=${a.campaign}`,
     a.source && `utm_source=${a.source}`,
     a.medium && `utm_medium=${a.medium}`,
     a.content && `utm_content=${a.content}`,
@@ -103,7 +116,7 @@ export async function submitLead(params: SubmitLeadParams): Promise<SubmitLeadRe
 
   // Atribución: UTM de la URL o, si el visitante navegó entre páginas, la guardada al llegar.
   const attribution = getAttribution();
-  const campana = attribution.campaign || params.campana || "Pendiente";
+  const campana = resolveCampaign(attribution, params.campana);
   const notas = [params.notas, attributionNote(attribution)].filter(Boolean).join(" | ");
 
   const canal = params.canal || params.fuente;

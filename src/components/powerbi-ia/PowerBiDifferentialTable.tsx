@@ -84,7 +84,7 @@ export function PowerBiDifferentialTable() {
             href="#inscripcion"
             className="shrink-0 inline-flex items-center justify-center rounded-full bg-academy px-6 py-3 text-sm font-semibold text-background hover:bg-academy/90 transition-colors shadow-[0_0_25px_-5px_rgba(249,115,22,0.45)]"
           >
-            Dar el salto ahora →
+            Unirme a la lista de espera →
           </a>
         </div>
       </div>

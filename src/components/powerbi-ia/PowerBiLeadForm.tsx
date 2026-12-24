@@ -4,9 +4,7 @@ import { SectionHeader } from "@/components/site/SectionHeader";
 import { Honeypot } from "@/components/site/Honeypot";
 import { submitLead } from "@/lib/leads";
 import { trackLead } from "@/lib/meta-pixel";
-
-const WA_URL =
-  "https://wa.me/51919102556?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20del%20curso%20Power%20BI%20%2B%20IA%20Ag%C3%A9ntica%20%F0%9F%9A%80";
+import { AGENTICA_WHATSAPP_URL as WA_URL } from "./whatsapp";
 
 interface LeadData {
   nombre: string;
@@ -71,6 +69,7 @@ export function PowerBiLeadForm() {
 
     const notas = [
       `Curso: Power BI + IA Agéntica (12h)`,
+      `Lista de espera: próxima edición`,
       expText,
       `Origen: powerbi-ia.tideo.tech`,
     ].join(" | ");
@@ -115,14 +114,14 @@ export function PowerBiLeadForm() {
         {/* Section Headline */}
         <SectionHeader
           align="center"
-          eyebrow="Inscripción y Acceso"
+          eyebrow="Lista de espera"
           title={
             <>
-              Actualiza tu forma de{" "}
-              <span className="font-serif-italic text-academy">construir dashboards</span>.
+              Únete a la lista de espera de{" "}
+              <span className="font-serif-italic text-academy">Power BI + IA Agéntica</span>.
             </>
           }
-          description="Inscríbete hoy y asegura tu lugar en la próxima edición de 12 horas. Recibirás acompañamiento en vivo, acceso a grabaciones, prompts C.I.A. verificados y el proyecto integrador final."
+          description="Déjanos tus datos y te avisaremos cuando haya nuevas fechas para la próxima edición de 12 horas."
         />
 
         <div className="mt-14 max-w-2xl mx-auto rounded-3xl border border-academy/30 bg-surface/40 p-8 sm:p-12 backdrop-blur-xl shadow-2xl shadow-black/60 relative">
@@ -137,13 +136,13 @@ export function PowerBiLeadForm() {
                   </div>
 
                   <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-3">
-                    ¡Gracias! Te contactaremos pronto.
+                    Te avisaremos cuando haya nuevas fechas.
                   </h3>
 
                   <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-md mx-auto mb-6">
                     Hemos recibido tu solicitud para el curso{" "}
                     <strong className="text-foreground">Power BI + IA Agéntica</strong>. Se ha
-                    abierto WhatsApp en una pestaña paralela para coordinar tu acceso.
+                    abierto WhatsApp en una pestaña paralela para consultar por las próximas fechas.
                   </p>
 
                   <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface border border-hairline text-xs font-mono text-muted-foreground">
@@ -160,17 +159,17 @@ export function PowerBiLeadForm() {
 
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-academy/15 border border-academy/30 text-xs font-semibold text-academy mb-3">
                     <Clock className="w-3.5 h-3.5" />
-                    <span>¡Gracias! Te contactaremos pronto.</span>
+                    <span>Lista de espera</span>
                   </div>
 
                   <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-3">
-                    ¡Inscripción registrada con éxito!
+                    Te avisaremos cuando haya nuevas fechas.
                   </h3>
 
                   <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-md mx-auto mb-6">
                     Hemos guardado tus datos para el curso{" "}
-                    <strong className="text-foreground">Power BI + IA Agéntica</strong>. Abrimos una
-                    ventana de WhatsApp para entregarte el temario detallado y coordinar tu cupo.
+                    <strong className="text-foreground">Power BI + IA Agéntica</strong>. Puedes
+                    consultar por las próximas fechas mediante WhatsApp.
                   </p>
 
                   {/* Botón grande de WhatsApp como fallback garantizado */}
@@ -230,6 +229,16 @@ export function PowerBiLeadForm() {
                   Hemos guardado tu contacto en nuestra lista de espera preferente con el correo{" "}
                   <span className="font-mono text-foreground/90">{formData.correo}</span>. Serás de
                   las primeras personas en enterarte de la fecha de estreno.
+                </p>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  Te avisaremos cuando haya nuevas fechas.
+                </p>
+                <p className="mt-5 text-sm text-muted-foreground">
+                  Si trabajas en mantenimiento de maquinaria pesada, también puedes conocer el{" "}
+                  <a href="/powerbi/mantenimiento" className="text-academy underline">
+                    curso Power BI con IA para Mantenimiento
+                  </a>
+                  .
                 </p>
               </div>
             )
@@ -327,7 +336,7 @@ export function PowerBiLeadForm() {
                     <p>{errorMessage}</p>
                     <div className="mt-2 pt-2 border-t border-red-500/20">
                       <a
-                        href="mailto:cristhian@tideo.tech?subject=Inscripción%20Power%20BI%20con%20IA"
+                        href="mailto:cristhian@tideo.tech?subject=Lista%20de%20espera%20Power%20BI%20con%20IA"
                         className="text-white underline font-semibold hover:text-academy"
                       >
                         Enviar correo directo a cristhian@tideo.tech →
@@ -349,19 +358,14 @@ export function PowerBiLeadForm() {
                   </>
                 ) : (
                   <>
-                    <span>
-                      {formData.experiencia_previa === "si"
-                        ? "Quiero dominar Power BI + IA Agéntica"
-                        : "Notificarme cuando haya curso básico"}
-                    </span>
+                    <span>Unirme a la lista de espera</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
               </button>
 
               <div className="text-center text-xs text-muted-foreground leading-relaxed pt-2">
-                Cupos limitados por cohorte para garantizar revisión de proyectos en vivo. Recibirás
-                respuesta en menos de 24 horas.
+                Te avisaremos cuando haya nuevas fechas.
               </div>
             </form>
           )}

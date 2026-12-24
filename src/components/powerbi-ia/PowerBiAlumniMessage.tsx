@@ -38,7 +38,7 @@ export function PowerBiAlumniMessage() {
               href="#inscripcion"
               className="inline-flex items-center justify-center rounded-full bg-academy/20 border border-academy/40 px-5 py-2 text-xs font-semibold text-academy hover:bg-academy hover:text-background transition-all duration-200"
             >
-              Actualizar mis habilidades →
+              Unirme a la lista de espera →
             </a>
           </div>
         </div>

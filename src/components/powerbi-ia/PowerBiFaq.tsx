@@ -63,7 +63,7 @@ export function PowerBiFaq() {
               Preguntas <span className="font-serif-italic text-academy">frecuentes</span>.
             </>
           }
-          description="Todo lo que necesitas saber sobre los requisitos, la metodología y las herramientas antes de iniciar tu proceso de inscripción."
+          description="Conoce los requisitos, la metodología y las herramientas mientras anunciamos las próximas fechas."
         />
 
         <div className="mt-14 rounded-2xl border border-hairline bg-surface/30 p-6 md:p-10 shadow-xl">

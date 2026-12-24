@@ -572,14 +572,14 @@ Este diseño es una solución de ingeniería a un problema conocido de TanStack 
 
 ### 11.1 Lección operativa: Desafío técnico con subdominios isomórficos (`opera.tideo.tech` y `powerbi-ia.tideo.tech`)
 
-**El problema:** Se requiere que la aplicación (TanStack Start) muestre landings dedicadas según el subdominio (`opera.tideo.tech` -> `/opera`, `powerbi-ia.tideo.tech` -> `/powerbi-ia`), haciendo que servidor y cliente coincidan en la ruta a procesar para evitar que la hidratación de React devuelva al usuario a la página principal (`/`).
+**El problema:** Se requiere que la aplicación (TanStack Start) muestre landings dedicadas según el subdominio (`opera.tideo.tech` -> `/opera`, `powerbi-ia.tideo.tech` -> `/powerbi`), haciendo que servidor y cliente coincidan en la ruta a procesar para evitar que la hidratación de React devuelva al usuario a la página principal (`/`).
 
 - **Intento 1 (Descartado):** Usar `rewrites` con `has: [{ type: "host", ... }]` en `vercel.json`. Descartado por ser poco confiable (documentado por Vercel).
 - **Intento 2 (Causó incidente):** Mover la decisión a `beforeLoad` isomórfico con `getRequest()` del lado del servidor, excluyendo la ruta `/` del prerender estático para forzar SSR por solicitud. Esto rompió producción (~15 min caído) porque el proyecto no tiene el plugin `Nitro` activado, requisito de Vercel para SSR dinámico.
 - **Solución final (Exitosa):** Una combinación de piezas que evitan tocar el prerenderizado:
   1. **Middleware de Edge de Vercel (`middleware.ts`)**: Reescribe la ruta a la landing correspondiente en el borde (Edge) cuando el host coincide, ignorando explícitamente recursos estáticos (JS, CSS) para no romperlos.
   2. **Opción `rewrite` de TanStack Router**: En `src/router.tsx` se define la regla de `rewrite` (`input` y `output`) para cada subdominio. Esto replica la transformación de host a ruta durante la hidratación del cliente y soluciona el `hydration mismatch` (React error #418) y el redireccionamiento indeseado a la raíz.
-  3. **Prerender en `vite.config.ts`**: Asegurar que la ruta esté en `tanstackStart.pages` (`[{ path: "/" }, { path: "/contacto" }, { path: "/opera" }, { path: "/powerbi-ia" }]`).
+  3. **Prerender en `vite.config.ts`**: Asegurar que la ruta esté en `tanstackStart.pages` (`[{ path: "/" }, { path: "/contacto" }, { path: "/opera" }, { path: "/powerbi" }]`).
   4. **CORS en Edge Functions**: En caso de procesar formularios/leads desde el subdominio, agregar el subdominio a `ALLOWED_ORIGINS` en `supabase/functions/submit-lead/index.ts`.
 
 > **Mapa único host → landing (nov-2026).** La tabla `LANDING_HOSTS` de `src/lib/host-routes.ts` es la única fuente de verdad: `middleware.ts` y `src/router.tsx` la consumen (vía `landingForHost`, `isUnderLanding`, `toLandingPath` y `fromLandingPath`), así que ya no hay funciones `isXHost` ni reglas de rewrite duplicadas por subdominio. El alias `www.<host>` se acepta automáticamente. Los helpers comparan por segmento, de modo que `/operaciones` no se confunde con `/opera`.
@@ -660,7 +660,7 @@ npm run dev
 
 ### 14.1 Vercel (`vercel.json`)
 
-Vercel es la **plataforma de producción**. `vercel.json` define `buildCommand: npm run build`, `outputDirectory: dist/client`, dos redirecciones permanentes (`/about → /nosotros`, `/privacy → /privacidad`) y el `Content-Type` de `llms.txt`. No hay rewrite SPA: las páginas se **prerenderizan** (`/`, `/contacto`, `/nosotros`, `/privacidad`, `/opera`, `/powerbi-ia`, `/opera/metalmecanica`, `/404`). Los subdominios `opera.` y `powerbi-ia.` se sirven desde este mismo proyecto con `middleware.ts` (rewrite, redirección 308 a URL limpia y negociación Markdown para agentes) más la reescritura en `src/router.tsx`.
+Vercel es la **plataforma de producción**. `vercel.json` define `buildCommand: npm run build`, `outputDirectory: dist/client`, dos redirecciones permanentes (`/about → /nosotros`, `/privacy → /privacidad`) y el `Content-Type` de `llms.txt`. No hay rewrite SPA: las páginas se **prerenderizan** (`/`, `/contacto`, `/nosotros`, `/privacidad`, `/opera`, `/powerbi`, `/opera/metalmecanica`, `/404`). Los subdominios `opera.` y `powerbi-ia.` se sirven desde este mismo proyecto con `middleware.ts` (rewrite, redirección 308 a URL limpia y negociación Markdown para agentes) más la reescritura en `src/router.tsx`.
 
 ### 14.2 Cloudflare (retirado)
 
@@ -788,3 +788,7 @@ Listado consolidado de observaciones encontradas durante el análisis del códig
 ---
 
 *Fin del documento. Generado a partir de análisis directo del código fuente del repositorio `cristhianbalvin-design/Web-principal-TIDEO` (rama `main`).*
+
+### Familia de cursos Power BI
+
+Un subdominio por familia, una ruta por curso; misma URL para nuevas ediciones. `powerbi-ia.tideo.tech` presenta el catálogo; `/agentica` y `/mantenimiento` identifican cada curso. La ruta histórica `/powerbi-ia` redirige al catálogo conservando parámetros.

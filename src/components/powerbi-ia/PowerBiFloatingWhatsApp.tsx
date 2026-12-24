@@ -1,7 +1,5 @@
 import { useState } from "react";
-
-const WA_URL =
-  "https://wa.me/51919102556?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20del%20curso%20Power%20BI%20%2B%20IA%20Ag%C3%A9ntica%20%F0%9F%9A%80";
+import { AGENTICA_WHATSAPP_URL as WA_URL } from "./whatsapp";
 
 export function PowerBiFloatingWhatsApp() {
   const [isHovered, setIsHovered] = useState(false);

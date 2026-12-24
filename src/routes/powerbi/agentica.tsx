@@ -20,8 +20,9 @@ import { PowerBiInstructor } from "@/components/powerbi-ia/PowerBiInstructor";
 import { PowerBiFaq } from "@/components/powerbi-ia/PowerBiFaq";
 import { PowerBiLeadForm } from "@/components/powerbi-ia/PowerBiLeadForm";
 import { PowerBiFloatingWhatsApp } from "@/components/powerbi-ia/PowerBiFloatingWhatsApp";
+import { AGENTICA_WHATSAPP_URL } from "@/components/powerbi-ia/whatsapp";
 
-export const Route = createFileRoute("/powerbi-ia/")({
+export const Route = createFileRoute("/powerbi/agentica")({
   component: PowerBiIaLanding,
   head: () => ({
     meta: [
@@ -40,6 +41,7 @@ export const Route = createFileRoute("/powerbi-ia/")({
         content:
           "Ya sabes Power BI. Ahora aprende a construir dashboards con IA Agéntica: del asistente al operador.",
       },
+      { property: "og:url", content: "https://powerbi-ia.tideo.tech/agentica" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.tideo.tech/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -54,8 +56,8 @@ export const Route = createFileRoute("/powerbi-ia/")({
       },
       { name: "theme-color", content: "#060B14" },
     ],
-    // La landing vive en su subdominio; /powerbi-ia en www es la misma página.
-    links: [{ rel: "canonical", href: "https://powerbi-ia.tideo.tech/" }],
+    // Canonical del curso dentro de la familia Power BI.
+    links: [{ rel: "canonical", href: "https://powerbi-ia.tideo.tech/agentica" }],
   }),
 });
 
@@ -86,7 +88,7 @@ function PowerBiIaLanding() {
           {/* 6. Programa (4 sesiones de 3h) */}
           <PowerBiProgramSessions />
 
-          {/* 7. Inversión y fechas (descuento lanzamiento & countdown) */}
+          {/* 7. Próxima edición y formato */}
           <PowerBiPricingDates />
 
           {/* 8. Herramientas del curso */}
@@ -119,7 +121,7 @@ function PowerBiIaLanding() {
       <PowerBiFloatingWhatsApp />
 
       {/* Footer */}
-      <Footer variant="subdomain" />
+      <Footer variant="subdomain" whatsapp={{ href: AGENTICA_WHATSAPP_URL }} />
     </div>
   );
 }

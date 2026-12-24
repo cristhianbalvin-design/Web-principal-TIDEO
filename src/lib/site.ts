@@ -119,8 +119,8 @@ export function operaUrl(campaign: string, path = ""): string {
 }
 
 /** Enlace al programa Power BI + IA con UTM por ubicación. */
-export function powerbiUrl(campaign: string): string {
-  return trackedUrl(POWERBI_URL, "", campaign);
+export function powerbiUrl(campaign: string, path = ""): string {
+  return trackedUrl(POWERBI_URL, path, campaign);
 }
 
 /** Enlace al curso "De Excel a tu Propia App con IA" con UTM por ubicación. */
