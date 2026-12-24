@@ -20,7 +20,7 @@ import { COURSE } from "@/content/powerbi-mantenimiento";
 import { captureOrigin } from "@/lib/whatsapp-origin";
 import { jsonLdScript } from "@/lib/site";
 
-const url = "https://powerbi.tideo.tech/mantenimiento";
+const url = "https://powerbi-ia.tideo.tech/mantenimiento";
 const description =
   "Aprende a construir un dashboard de mantenimiento de maquinaria pesada con Power BI e IA, desde los datos hasta los indicadores de flota.";
 const courseJsonLd = {

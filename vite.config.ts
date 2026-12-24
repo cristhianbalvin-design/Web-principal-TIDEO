@@ -26,7 +26,7 @@ export default defineConfig({
       { path: "/guias/donde-estan-tus-datos" },
       { path: "/opera" },
       { path: "/powerbi" },
-      { path: "/powerbi/ia" },
+      { path: "/powerbi/agentica" },
       { path: "/powerbi/mantenimiento" },
       { path: "/app-ia" },
       { path: "/opera/metalmecanica" },

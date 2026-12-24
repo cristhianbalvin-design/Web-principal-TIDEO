@@ -138,7 +138,10 @@ const services: Service[] = [
     color: "var(--color-labs)",
     slug: "datos-bi",
     cta: "Cuéntanos tu caso",
-    extra: { label: "Ver programa Power BI + IA", href: powerbiUrl("home_card_powerbi", "ia") },
+    extra: {
+      label: "Ver programa Power BI + IA",
+      href: powerbiUrl("home_card_powerbi", "agentica"),
+    },
   },
   {
     n: "06",

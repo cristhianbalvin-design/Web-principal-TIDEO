@@ -44,15 +44,19 @@ export default function middleware(request: Request) {
   const url = new URL(request.url);
   const landing = landingForHost(hostname);
 
-  // El dominio anterior y la URL histórica conservan toda la atribución.
+  // La URL histórica de www conduce al catálogo y conserva la atribución.
   if (
-    !isStaticAsset(url.pathname) &&
-    (hostname === "powerbi-ia.tideo.tech" ||
-      hostname === "www.powerbi-ia.tideo.tech" ||
-      (hostname === "www.tideo.tech" &&
-        (url.pathname === "/powerbi-ia" || url.pathname === "/powerbi-ia/")))
+    hostname === "www.tideo.tech" &&
+    (url.pathname === "/powerbi-ia" || url.pathname === "/powerbi-ia/")
   ) {
-    return Response.redirect(`https://powerbi.tideo.tech/ia${url.search}`, 308);
+    return Response.redirect(`https://powerbi-ia.tideo.tech/${url.search}`, 308);
+  }
+  // El prefijo anterior en el propio subdominio también conduce a su raíz.
+  if (
+    (hostname === "powerbi-ia.tideo.tech" || hostname === "www.powerbi-ia.tideo.tech") &&
+    (url.pathname === "/powerbi-ia" || url.pathname === "/powerbi-ia/")
+  ) {
+    return Response.redirect(new URL(`/${url.search}`, request.url), 308);
   }
 
   // Versión Markdown de la home, enlazable desde llms.txt.

@@ -72,7 +72,7 @@ export function PowerBiLeadForm() {
     const notas = [
       `Curso: Power BI + IA Agéntica (12h)`,
       expText,
-      `Origen: powerbi.tideo.tech`,
+      `Origen: powerbi-ia.tideo.tech`,
     ].join(" | ");
 
     try {

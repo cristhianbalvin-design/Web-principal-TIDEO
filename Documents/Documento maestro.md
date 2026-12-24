@@ -14,7 +14,7 @@
 | **Mensaje ancla** | Sustituye a "se construye desde cero": *"Partimos de OPERA, un ERP que ya funciona, y lo adaptamos para que opere exactamente como tu negocio genera valor."* Vive en el prompt de `get-diagnostic`, `HOME_MARKDOWN` (`src/lib/agent-content.ts`) y `public/llms.txt`. |
 | **Enlaces a OPERA** | Hero (pastilla "Nuevo"), menú, `LabsFeature`, footer y tarjeta de OPERA. Se generan con `operaUrl(campaña, ruta)` / `powerbiUrl` / `trackedUrl` (`src/lib/site.ts`) y llevan `utm_source=tideo.tech`, `utm_medium=web` y un `utm_campaign` por ubicación (`home_hero`, `home_nav`, `home_card_opera`, `home_card_opera_metalmecanica`, `home_labs`, `home_footer`, `home_card_powerbi`). |
 | **Atribución** | `captureAttribution()` (en `__root.tsx`) guarda en `sessionStorage` (`tideo:attribution`) los UTM de la primera página con parámetros; `submitLead` los usa. Solo `utm_campaign` llega como campo propio al ERP (`campana`); source/medium/content van en `notas`. |
-| **Footer en subdominios** | `Footer` tiene `variant="main" \| "subdomain"`. En `opera.` y `powerbi.` todos los enlaces son absolutos hacia `www.tideo.tech` (antes eran relativos y daban 404). |
+| **Footer en subdominios** | `Footer` tiene `variant="main" \| "subdomain"`. En `opera.` y `powerbi-ia.` todos los enlaces son absolutos hacia `www.tideo.tech` (antes eran relativos y daban 404). |
 | **Metadatos de OPERA** | `operaSocialMeta()` + `public/og-opera.png` (1200×630); `application-name` = OPERA. |
 | **Leads** | `/contacto` y el diagnóstico envían **correo + lead al ERP** (`submit-lead`, `fuente` = `web_contacto` / `web_diagnostico`). Los formularios llevan *honeypot* (`website`). |
 | **Edge Functions** | Guard compartido `supabase/functions/_shared/guard.ts`: CORS por allowlist estricta (`*.tideo.tech`, previews `web-principal-tideo*.vercel.app`, localhost), límite de intentos por IP (en memoria, mejor esfuerzo), tope de tamaño, validación y escape de HTML en correos. `send-contact-email` ya devuelve 502 si Resend falla. |
@@ -570,9 +570,9 @@ Esta capa es poco visible funcionalmente pero es importante para la estabilidad 
 
 Este diseño es una solución de ingeniería a un problema conocido de TanStack Start sobre Cloudflare Workers (h3 "traga" errores de servidor y los convierte en JSON genérico); vale la pena que cualquier persona que dé mantenimiento entienda que **no es código redundante**, sino un workaround intencional documentado con comentarios en el propio código fuente.
 
-### 11.1 Lección operativa: Desafío técnico con subdominios isomórficos (`opera.tideo.tech` y `powerbi.tideo.tech`)
+### 11.1 Lección operativa: Desafío técnico con subdominios isomórficos (`opera.tideo.tech` y `powerbi-ia.tideo.tech`)
 
-**El problema:** Se requiere que la aplicación (TanStack Start) muestre landings dedicadas según el subdominio (`opera.tideo.tech` -> `/opera`, `powerbi.tideo.tech` -> `/powerbi`), haciendo que servidor y cliente coincidan en la ruta a procesar para evitar que la hidratación de React devuelva al usuario a la página principal (`/`).
+**El problema:** Se requiere que la aplicación (TanStack Start) muestre landings dedicadas según el subdominio (`opera.tideo.tech` -> `/opera`, `powerbi-ia.tideo.tech` -> `/powerbi`), haciendo que servidor y cliente coincidan en la ruta a procesar para evitar que la hidratación de React devuelva al usuario a la página principal (`/`).
 
 - **Intento 1 (Descartado):** Usar `rewrites` con `has: [{ type: "host", ... }]` en `vercel.json`. Descartado por ser poco confiable (documentado por Vercel).
 - **Intento 2 (Causó incidente):** Mover la decisión a `beforeLoad` isomórfico con `getRequest()` del lado del servidor, excluyendo la ruta `/` del prerender estático para forzar SSR por solicitud. Esto rompió producción (~15 min caído) porque el proyecto no tiene el plugin `Nitro` activado, requisito de Vercel para SSR dinámico.
@@ -660,7 +660,7 @@ npm run dev
 
 ### 14.1 Vercel (`vercel.json`)
 
-Vercel es la **plataforma de producción**. `vercel.json` define `buildCommand: npm run build`, `outputDirectory: dist/client`, dos redirecciones permanentes (`/about → /nosotros`, `/privacy → /privacidad`) y el `Content-Type` de `llms.txt`. No hay rewrite SPA: las páginas se **prerenderizan** (`/`, `/contacto`, `/nosotros`, `/privacidad`, `/opera`, `/powerbi`, `/opera/metalmecanica`, `/404`). Los subdominios `opera.` y `powerbi.` se sirven desde este mismo proyecto con `middleware.ts` (rewrite, redirección 308 a URL limpia y negociación Markdown para agentes) más la reescritura en `src/router.tsx`.
+Vercel es la **plataforma de producción**. `vercel.json` define `buildCommand: npm run build`, `outputDirectory: dist/client`, dos redirecciones permanentes (`/about → /nosotros`, `/privacy → /privacidad`) y el `Content-Type` de `llms.txt`. No hay rewrite SPA: las páginas se **prerenderizan** (`/`, `/contacto`, `/nosotros`, `/privacidad`, `/opera`, `/powerbi`, `/opera/metalmecanica`, `/404`). Los subdominios `opera.` y `powerbi-ia.` se sirven desde este mismo proyecto con `middleware.ts` (rewrite, redirección 308 a URL limpia y negociación Markdown para agentes) más la reescritura en `src/router.tsx`.
 
 ### 14.2 Cloudflare (retirado)
 
@@ -791,4 +791,4 @@ Listado consolidado de observaciones encontradas durante el análisis del códig
 
 ### Familia de cursos Power BI
 
-Un subdominio por familia, una ruta por curso; misma URL para nuevas ediciones. `powerbi.tideo.tech` presenta el catálogo, `/ia` y `/mantenimiento` identifican cada curso. El host anterior redirige a `/ia` conservando parámetros.
+Un subdominio por familia, una ruta por curso; misma URL para nuevas ediciones. `powerbi-ia.tideo.tech` presenta el catálogo; `/agentica` y `/mantenimiento` identifican cada curso. La ruta histórica `/powerbi-ia` redirige al catálogo conservando parámetros.

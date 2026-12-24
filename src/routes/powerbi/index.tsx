@@ -11,9 +11,9 @@ export const Route = createFileRoute("/powerbi/")({
     meta: [
       { title: "Cursos de Power BI con IA | TIDEO Academy" },
       { name: "description", content: "Explora los cursos de Power BI con IA de TIDEO Academy." },
-      { property: "og:url", content: "https://powerbi.tideo.tech/" },
+      { property: "og:url", content: "https://powerbi-ia.tideo.tech/" },
     ],
-    links: [{ rel: "canonical", href: "https://powerbi.tideo.tech/" }],
+    links: [{ rel: "canonical", href: "https://powerbi-ia.tideo.tech/" }],
   }),
 });
 
@@ -75,7 +75,7 @@ function Catalog() {
               },
               {
                 title: "IA Agéntica",
-                path: "ia",
+                path: "agentica",
                 rows: [
                   ["Punto de partida", "Experiencia previa en Power BI o Excel avanzado."],
                   ["Formato", "Virtual en vivo, en cuatro sesiones de tres horas."],

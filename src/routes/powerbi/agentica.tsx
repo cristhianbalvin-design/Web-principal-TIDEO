@@ -21,7 +21,7 @@ import { PowerBiFaq } from "@/components/powerbi-ia/PowerBiFaq";
 import { PowerBiLeadForm } from "@/components/powerbi-ia/PowerBiLeadForm";
 import { PowerBiFloatingWhatsApp } from "@/components/powerbi-ia/PowerBiFloatingWhatsApp";
 
-export const Route = createFileRoute("/powerbi/ia")({
+export const Route = createFileRoute("/powerbi/agentica")({
   component: PowerBiIaLanding,
   head: () => ({
     meta: [
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/powerbi/ia")({
         content:
           "Ya sabes Power BI. Ahora aprende a construir dashboards con IA Agéntica: del asistente al operador.",
       },
-      { property: "og:url", content: "https://powerbi.tideo.tech/ia" },
+      { property: "og:url", content: "https://powerbi-ia.tideo.tech/agentica" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.tideo.tech/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -56,7 +56,7 @@ export const Route = createFileRoute("/powerbi/ia")({
       { name: "theme-color", content: "#060B14" },
     ],
     // Canonical del curso dentro de la familia Power BI.
-    links: [{ rel: "canonical", href: "https://powerbi.tideo.tech/ia" }],
+    links: [{ rel: "canonical", href: "https://powerbi-ia.tideo.tech/agentica" }],
   }),
 });
 

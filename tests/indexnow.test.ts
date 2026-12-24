@@ -17,7 +17,7 @@ describe("IndexNow", () => {
     expect(hosts).toEqual([
       "app-ia.tideo.tech",
       "opera.tideo.tech",
-      "powerbi.tideo.tech",
+      "powerbi-ia.tideo.tech",
       "www.tideo.tech",
     ]);
     for (const p of payloads) {

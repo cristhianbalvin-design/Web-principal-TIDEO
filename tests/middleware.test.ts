@@ -80,7 +80,7 @@ describe("404 para agentes", () => {
       "/nosotros",
       "/privacidad",
       "/powerbi",
-      "/powerbi/ia",
+      "/powerbi/agentica",
       "/powerbi/mantenimiento",
       "/about",
     ]) {
@@ -105,9 +105,9 @@ describe("subdominios (comportamiento existente)", () => {
   it.each([
     ["opera.tideo.tech", "/", "/opera"],
     ["www.opera.tideo.tech", "/precios", "/opera/precios"],
-    ["powerbi.tideo.tech", "/", "/powerbi"],
-    ["www.powerbi.tideo.tech", "/ia", "/powerbi/ia"],
-    ["powerbi.tideo.tech", "/mantenimiento", "/powerbi/mantenimiento"],
+    ["powerbi-ia.tideo.tech", "/", "/powerbi"],
+    ["www.powerbi-ia.tideo.tech", "/agentica", "/powerbi/agentica"],
+    ["powerbi-ia.tideo.tech", "/mantenimiento", "/powerbi/mantenimiento"],
   ])("%s%s se reescribe a %s", (host, path, target) => {
     const res = middleware(req(path, BROWSER_ACCEPT, host));
     expect(rewriteTarget(res)).toBe(`https://${host}${target}`);
@@ -118,6 +118,17 @@ describe("subdominios (comportamiento existente)", () => {
     expect(rewriteTarget(res)).toBe("https://opera.tideo.tech/opera?utm_source=x");
   });
 
+  it.each(["powerbi-ia.tideo.tech", "www.powerbi-ia.tideo.tech"])(
+    "la raíz de %s con UTM se reescribe al catálogo sin redirección",
+    (host) => {
+      const query = "?utm_source=meta&utm_campaign=a%20b&fbclid=abc&x=1&x=2";
+      const res = middleware(req(`/${query}`, BROWSER_ACCEPT, host));
+      expect(res.status).not.toBe(308);
+      expect(res.headers.get("location")).toBeNull();
+      expect(rewriteTarget(res)).toBe(`https://${host}/powerbi${query}`);
+    },
+  );
+
   it("en el subdominio, /opera/… redirige con 308 a la URL limpia", () => {
     for (const [host, path, target] of [
       ["opera.tideo.tech", "/opera", "https://opera.tideo.tech/"],
@@ -127,7 +138,7 @@ describe("subdominios (comportamiento existente)", () => {
         "/opera/metalmecanica?utm_source=x",
         "https://opera.tideo.tech/metalmecanica?utm_source=x",
       ],
-      ["powerbi.tideo.tech", "/powerbi/ia", "https://powerbi.tideo.tech/ia"],
+      ["powerbi-ia.tideo.tech", "/powerbi/agentica", "https://powerbi-ia.tideo.tech/agentica"],
     ]) {
       for (const accept of [BROWSER_ACCEPT, "text/markdown"]) {
         const res = middleware(req(path, accept, host));
@@ -199,23 +210,32 @@ describe("subdominios (comportamiento existente)", () => {
   });
 
   it("la raíz de Power BI no devuelve el Markdown de la home principal", () => {
-    const res = middleware(req("/", "text/markdown", "powerbi.tideo.tech"));
-    expect(rewriteTarget(res)).toBe("https://powerbi.tideo.tech/powerbi");
+    const res = middleware(req("/", "text/markdown", "powerbi-ia.tideo.tech"));
+    expect(rewriteTarget(res)).toBe("https://powerbi-ia.tideo.tech/powerbi");
   });
 
   it.each([
-    ["powerbi-ia.tideo.tech", "/"],
-    ["www.powerbi-ia.tideo.tech", "/otra/ruta"],
     ["www.tideo.tech", "/powerbi-ia"],
-  ])("redirige %s%s conservando todo el query", (host, path) => {
+    ["www.tideo.tech", "/powerbi-ia/"],
+    ["powerbi-ia.tideo.tech", "/powerbi-ia"],
+    ["powerbi-ia.tideo.tech", "/powerbi-ia/"],
+  ])("redirige %s%s al catálogo conservando todo el query", (host, path) => {
     const query = "?utm_source=meta&utm_campaign=a%20b&fbclid=abc&x=1&x=2";
     const res = middleware(req(path + query, BROWSER_ACCEPT, host));
     expect(res.status).toBe(308);
-    expect(res.headers.get("location")).toBe(`https://powerbi.tideo.tech/ia${query}`);
+    expect(res.headers.get("location")).toBe(`https://powerbi-ia.tideo.tech/${query}`);
+  });
+
+  it("conserva el alias www del host en la redirección de su prefijo histórico", () => {
+    const res = middleware(
+      req("/powerbi-ia?fbclid=abc", BROWSER_ACCEPT, "www.powerbi-ia.tideo.tech"),
+    );
+    expect(res.status).toBe(308);
+    expect(res.headers.get("location")).toBe("https://www.powerbi-ia.tideo.tech/?fbclid=abc");
   });
 
   it.each(["/robots.txt", "/sitemap.xml", "/assets/app.js"])(
-    "deja pasar %s en el host anterior",
+    "deja pasar %s en el host de Power BI",
     (path) => {
       expect(isPassThrough(middleware(req(path, BROWSER_ACCEPT, "powerbi-ia.tideo.tech")))).toBe(
         true,

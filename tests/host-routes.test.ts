@@ -44,24 +44,20 @@ describe("landingForHost", () => {
   it.each([
     ["opera.tideo.tech", "/opera"],
     ["www.opera.tideo.tech", "/opera"],
-    ["powerbi.tideo.tech", "/powerbi"],
-    ["www.powerbi.tideo.tech", "/powerbi"],
+    ["powerbi-ia.tideo.tech", "/powerbi"],
+    ["www.powerbi-ia.tideo.tech", "/powerbi"],
     ["app-ia.tideo.tech", "/app-ia"],
     ["www.app-ia.tideo.tech", "/app-ia"],
   ])("%s → %s", (host, landing) => {
     expect(landingForHost(host)).toBe(landing);
   });
 
-  it.each([
-    "www.tideo.tech",
-    "tideo.tech",
-    "otro.tideo.tech",
-    "powerbi-ia.tideo.tech",
-    "opera.tideo.tech.evil.com",
-    "",
-  ])("%j es el sitio principal (null)", (host) => {
-    expect(landingForHost(host)).toBeNull();
-  });
+  it.each(["www.tideo.tech", "tideo.tech", "otro.tideo.tech", "opera.tideo.tech.evil.com", ""])(
+    "%j es el sitio principal (null)",
+    (host) => {
+      expect(landingForHost(host)).toBeNull();
+    },
+  );
 });
 
 describe("helpers de ruta", () => {

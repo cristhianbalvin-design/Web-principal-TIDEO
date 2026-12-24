@@ -49,7 +49,7 @@ export const COURSES = [
   },
   {
     name: "Power BI + IA Agéntica",
-    path: "ia",
+    path: "agentica",
     status: "Próximas fechas por anunciar",
     detail: "",
     audience: "Para quien ya maneja Power BI o Excel avanzado.",

@@ -13,12 +13,12 @@ export function FamilyNav({ catalog = false }: { catalog?: boolean }) {
   const links = catalog
     ? [
         { href: "/powerbi/mantenimiento", label: "Mantenimiento" },
-        { href: "/powerbi/ia", label: "IA Agéntica" },
+        { href: "/powerbi/agentica", label: "IA Agéntica" },
       ]
     : [
         { href: "/powerbi", label: "Cursos Power BI" },
         { href: "#programa", label: "Programa" },
-        { href: "/powerbi/ia", label: "IA Agéntica" },
+        { href: "/powerbi/agentica", label: "IA Agéntica" },
       ];
   const cta = catalog ? "/powerbi/mantenimiento#inscripcion" : "#inscripcion";
   return (

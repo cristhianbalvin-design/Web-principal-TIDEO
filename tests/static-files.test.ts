@@ -36,9 +36,9 @@ describe("public/sitemap.xml", () => {
       "https://opera.tideo.tech/metalmecanica",
       "https://opera.tideo.tech/privacidad",
       "https://opera.tideo.tech/eliminacion-de-datos",
-      "https://powerbi.tideo.tech/ia",
-      "https://powerbi.tideo.tech/",
-      "https://powerbi.tideo.tech/mantenimiento",
+      "https://powerbi-ia.tideo.tech/agentica",
+      "https://powerbi-ia.tideo.tech/",
+      "https://powerbi-ia.tideo.tech/mantenimiento",
       "https://app-ia.tideo.tech/",
     ]);
   });

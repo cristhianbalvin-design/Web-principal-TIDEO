@@ -26,7 +26,7 @@ const mainLinks: FooterLink[] = [
   { label: "Contacto", to: "/contacto" },
 ];
 
-// En los subdominios (opera., powerbi.) las rutas relativas no existen: todo es absoluto.
+// En los subdominios (opera., powerbi-ia.) las rutas relativas no existen: todo es absoluto.
 const subdomainLinks: FooterLink[] = [
   { label: "TIDEO Tech & Strategy", href: `${SITE_URL}/` },
   { label: "OPERA (ERP)", href: OPERA_URL },

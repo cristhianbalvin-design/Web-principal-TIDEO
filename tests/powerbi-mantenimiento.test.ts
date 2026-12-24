@@ -35,7 +35,7 @@ describe("curso de mantenimiento", () => {
       detail: "",
       status: "Próximas fechas por anunciar",
     });
-    expect(COURSES.find((c) => c.path === "ia")?.startDate).toBeNull();
+    expect(COURSES.find((c) => c.path === "agentica")?.startDate).toBeNull();
     expect(COURSE.venue).toBeNull();
   });
 });

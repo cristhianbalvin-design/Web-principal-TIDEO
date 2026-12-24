@@ -24,7 +24,7 @@ export const KNOWN_PATHS = [
   "/opera/privacidad",
   "/opera/eliminacion-de-datos",
   "/powerbi",
-  "/powerbi/ia",
+  "/powerbi/agentica",
   "/powerbi/mantenimiento",
   "/app-ia",
   // Redirecciones definidas en vercel.json:
@@ -162,7 +162,7 @@ Una agencia construye rápido. Un ERP estándar se activa en días. Un consultor
 
 ## Programas
 
-- **Power BI + IA Agéntica** (TIDEO Academy) — programa de formación: https://powerbi.tideo.tech/ia
+- **Power BI + IA Agéntica** (TIDEO Academy) — programa de formación: https://powerbi-ia.tideo.tech/agentica
 
 ## Siguiente paso
 
