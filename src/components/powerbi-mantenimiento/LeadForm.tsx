@@ -3,6 +3,7 @@ import { Honeypot } from "@/components/site/Honeypot";
 import { submitLead } from "@/lib/leads";
 import { trackLead } from "@/lib/meta-pixel";
 import { SITE_URL } from "@/lib/site";
+import { COURSE } from "@/content/powerbi-mantenimiento";
 import { buildLeadNotes, type FormState } from "./lead-notes";
 import { waProps } from "./whatsapp";
 
@@ -49,6 +50,7 @@ export function LeadForm() {
         fuente: "powerbi_mantenimiento_landing",
         canal: "powerbi_mantenimiento_landing",
         tipo_documento: form.paga === "Mi empresa" ? "RUC" : "DNI",
+        campana: COURSE.erpCampaignId,
         notas: buildLeadNotes(form),
         website,
       });

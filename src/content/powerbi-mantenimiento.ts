@@ -7,6 +7,8 @@ export const COURSE = {
   breaks: "Pausas: 10:30 y 15:15. Almuerzo: 12:45–13:45.",
   hours: 12,
   price: 650,
+  /** Campaña de tipo Curso en el ERP: sin ella, el lead entra en Servicios. Cambiar en cada edición. */
+  erpCampaignId: "camp_2b90650b-2997-46f0-a3d5-49c99573d701",
   certificate: "Certificado de TIDEO Tech & Strategy",
   venue: null as string | null,
   mode: "Presencial",
