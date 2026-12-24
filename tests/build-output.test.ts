@@ -35,6 +35,13 @@ describe.skipIf(!hasBuild)("HTML prerenderizado", () => {
     expect(text).not.toMatch(/octubre|setiembre|S\/ ?\d|cupos|19:00/i);
   });
 
+  it("mantenimiento promete el tablero de 0 a 100 con IA el último día", () => {
+    const text = mainText(page("powerbi/mantenimiento/index.html"));
+    expect(text).toContain("El último día lo haces de 0 a 100, 100% con IA.");
+    expect(text).toContain("Tu tablero de 0 a 100, 100% con IA");
+    expect(text).not.toContain("Caso final y presentación");
+  });
+
   it("mantenimiento informa el certificado", () => {
     expect(mainText(page("powerbi/mantenimiento/index.html"))).toContain(
       "Certificado de TIDEO Tech & Strategy",

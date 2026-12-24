@@ -22,7 +22,7 @@ import { jsonLdScript } from "@/lib/site";
 
 const url = "https://powerbi-ia.tideo.tech/mantenimiento";
 const description =
-  "Aprende a construir un dashboard de mantenimiento de maquinaria pesada con Power BI e IA, desde los datos hasta los indicadores de flota.";
+  "Construye tu tablero de mantenimiento de maquinaria pesada en Power BI: primero a mano y el último día de 0 a 100, 100% con IA.";
 const courseJsonLd = {
   "@context": "https://schema.org",
   "@type": "Course",

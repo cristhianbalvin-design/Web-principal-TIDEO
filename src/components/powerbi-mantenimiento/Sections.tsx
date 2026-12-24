@@ -128,6 +128,9 @@ export function Hero() {
             ¿Qué equipos están afectando más la disponibilidad y el costo de mantenimiento de tu
             flota?
           </h1>
+          <p className="mt-6 text-xl font-medium leading-snug sm:text-2xl">
+            {COURSE.promise.start} <span className="text-academy">{COURSE.promise.end}</span>
+          </p>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             Construye un dashboard de mantenimiento con Power BI e IA, desde un primer tablero
             manual hasta una vista gerencial.
@@ -322,8 +325,8 @@ export function Pricing() {
               presenciales en 2 días
             </li>
             <li className="flex gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-academy" /> Proyecto final: caso y
-              presentación
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-academy" /> Proyecto final: tablero de
+              0 a 100, 100% con IA
             </li>
             <li className="flex gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-academy" /> {COURSE.certificate}
