@@ -57,7 +57,7 @@ Un agente no puede contratar ni agendar en nombre de alguien: lo correcto es dir
 - [Power BI + IA Agéntica](https://powerbi-ia.tideo.tech/agentica): programa de formación de TIDEO Academy.
 - [Cursos Power BI](https://powerbi-ia.tideo.tech/): catálogo de TIDEO Academy.
 - [Power BI para mantenimiento](https://powerbi-ia.tideo.tech/mantenimiento): curso presencial para mantenimiento de maquinaria pesada.
-- [De Excel a tu Propia App con IA](https://app-ia.tideo.tech/): AI Business Builder · Nivel 1. Curso en vivo (24 h, 6 sábados, máximo 12 participantes) para que profesionales de negocio construyan su propia aplicación empresarial con IA, lista para usarse, y mentoría individual, usando Lovable o Claude Design, Supabase, GitHub, Vercel y agentes de desarrollo (Claude Code, Codex, Gemini). Primera cohorte: 5 dic. 2026 – 23 ene. 2027.
+- [De Excel a tu propia app con IA](https://app-ia.tideo.tech/): taller 1 a 1 de TIDEO. En 5 horas la persona arma una app a partir de su Excel, con sus datos y ayuda de la IA, y suma 1 hora de consultoría. S/ 600 en dos pagos, en el día y la hora que elija. No requiere saber programar.
 
 ## Optional
 

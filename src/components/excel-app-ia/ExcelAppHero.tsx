@@ -1,18 +1,18 @@
-import { ArrowRight, CalendarDays, Clock, Users, UserCheck, ListChecks } from "lucide-react";
-import { COURSE, formatPEN } from "@/content/excel-app-ia";
+import { CalendarDays, Clock, MessagesSquare, UserCheck } from "lucide-react";
+import { WORKSHOP, formatPEN } from "@/content/excel-app-ia";
 import { ExcelToApp } from "./mockups/ExcelToApp";
-import { PrimaryCta } from "./shared";
+import { WhatsAppCta } from "./shared";
 
 const facts = [
-  { icon: Clock, label: "12 h en vivo + 2 h personalizadas" },
-  { icon: CalendarDays, label: "Lunes y miércoles · 7 a 10 p. m." },
-  { icon: Users, label: "Máximo 12 participantes" },
-  { icon: UserCheck, label: "Asesoría individual incluida" },
+  { icon: Clock, label: "5 horas para armar tu app" },
+  { icon: MessagesSquare, label: "1 hora de consultoría" },
+  { icon: CalendarDays, label: "Tú eliges el día y la hora" },
+  { icon: UserCheck, label: "Sin saber programar" },
 ];
 
 export function ExcelAppHero() {
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+    <section className="relative pt-28 pb-20 md:pt-40 md:pb-28 overflow-hidden">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[42rem] h-[30rem] rounded-full bg-academy/15 blur-[120px] -z-10"
@@ -24,41 +24,39 @@ export function ExcelAppHero() {
 
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="text-center max-w-4xl mx-auto">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-muted-foreground">
-            TIDEO Tech &amp; Strategy presenta
-          </p>
-          <div className="mt-5 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-academy/30 bg-academy/10 backdrop-blur-md shadow-[0_0_20px_-4px_rgba(249,115,22,0.3)]">
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-academy/30 bg-academy/10 backdrop-blur-md shadow-[0_0_20px_-4px_rgba(249,115,22,0.3)]">
             <span className="flex h-2 w-2 rounded-full bg-academy animate-pulse" />
             <span className="text-xs font-semibold tracking-wider uppercase text-academy">
-              {COURSE.program} · {COURSE.level}
+              {WORKSHOP.shortName}
             </span>
           </div>
 
-          <h1 className="mt-8 text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tight leading-[1.08] text-gradient text-balance">
-            De Excel a tu <span className="font-serif-italic text-academy">Propia App</span> con IA
+          <h1 className="mt-7 text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tight leading-[1.08] text-gradient text-balance">
+            Convierte tu Excel en tu{" "}
+            <span className="font-serif-italic text-academy">propia app</span>, 1 a 1
           </h1>
 
-          <p className="mt-6 text-xl sm:text-2xl font-medium text-foreground/90 tracking-tight max-w-3xl mx-auto">
-            Deja de adaptar tu negocio al software. Aprende a crear una aplicación para lo que
-            realmente necesitas.
+          <p className="mt-6 text-lg sm:text-xl text-foreground/90 leading-relaxed max-w-3xl mx-auto">
+            En 5 horas armamos juntos una app con los datos de tu trabajo. Después tienes 1 hora de
+            consultoría para resolver tus dudas. No necesitas saber programar.
           </p>
 
-          <p className="mt-6 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-            ¿Gestionas solicitudes, inventarios, clientes, servicios o procesos internos con hojas
-            de cálculo y tareas manuales? Hoy puedes empezar a convertir una de esas necesidades en
-            una aplicación funcional con ayuda de inteligencia artificial, incluso si no eres
-            programador profesional.
-          </p>
-
-          <p className="mt-5 text-base sm:text-lg text-foreground/85 leading-relaxed max-w-3xl mx-auto">
-            <strong className="font-semibold text-foreground">
-              En este programa no vienes solamente a mirar cómo se construye una app: construyes la
-              tuya.
+          <p className="mt-7 text-sm text-muted-foreground">
+            <strong className="text-3xl font-semibold text-foreground align-middle">
+              {formatPEN(WORKSHOP.price)}
             </strong>{" "}
-            Primero desarrollamos juntos una aplicación de referencia, paso a paso y con prompts
-            guiados. Después trabajas en tu propio MVP, con asesoría individual de un consultor que
-            desarrolla soluciones para empresas.
+            en dos pagos de {formatPEN(WORKSHOP.installment)}
           </p>
+
+          <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <WhatsAppCta button="hero">Cuéntame tu Excel</WhatsAppCta>
+            <a
+              href="#como-funciona"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-hairline bg-surface/40 px-7 py-4 text-base font-medium text-foreground hover:bg-surface/80 transition-colors"
+            >
+              Ver cómo funciona
+            </a>
+          </div>
 
           <ul className="mt-8 flex flex-wrap items-center justify-center gap-2.5 text-xs md:text-sm text-muted-foreground">
             {facts.map(({ icon: Icon, label }) => (
@@ -71,39 +69,6 @@ export function ExcelAppHero() {
               </li>
             ))}
           </ul>
-
-          <div className="mt-8 flex flex-col items-center gap-1.5">
-            <p className="text-sm text-muted-foreground">
-              Inversión ·{" "}
-              <strong className="text-2xl font-semibold text-foreground align-middle">
-                {formatPEN(COURSE.price)}
-              </strong>{" "}
-              · inscripción hasta el {COURSE.enrollmentDeadlineLabel}
-            </p>
-            <p className="text-sm text-muted-foreground">
-              <strong className="text-foreground font-medium">Inicio:</strong> {COURSE.startLabel}.{" "}
-              <strong className="text-foreground font-medium">Horario:</strong> {COURSE.schedule}.
-            </p>
-          </div>
-
-          <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <PrimaryCta>
-              Quiero construir mi propia app
-              <ArrowRight className="w-4 h-4" />
-            </PrimaryCta>
-            <a
-              href="#metodo"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-hairline bg-surface/40 px-7 py-4 text-base font-medium text-foreground hover:bg-surface/80 transition-colors"
-            >
-              <ListChecks className="w-4 h-4 text-muted-foreground" />
-              Ver programa y metodología
-            </a>
-          </div>
-
-          <p className="mt-6 text-xs italic text-muted-foreground">
-            Primera edición de AI Business Builder. Vacantes limitadas por el modelo de
-            acompañamiento personalizado.
-          </p>
         </div>
 
         <div className="mt-16 md:mt-20 max-w-6xl mx-auto">

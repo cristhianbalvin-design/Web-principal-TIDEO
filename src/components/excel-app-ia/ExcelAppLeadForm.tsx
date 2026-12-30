@@ -4,7 +4,13 @@ import { Honeypot } from "@/components/site/Honeypot";
 import { submitLead } from "@/lib/leads";
 import { trackLead } from "@/lib/meta-pixel";
 import { SITE_URL } from "@/lib/site";
-import { AI_EXPERIENCE, COURSE, formatPEN } from "@/content/excel-app-ia";
+import {
+  EXCEL_USERS,
+  WORKSHOP,
+  caseMessage,
+  excelUsersLabel,
+  formatPEN,
+} from "@/content/excel-app-ia";
 import { buildLeadNotes, type ExcelAppFormState as FormState } from "./lead-notes";
 import { WhatsAppIcon, whatsAppLink } from "./shared";
 
@@ -14,8 +20,7 @@ const initial: FormState = {
   whatsapp: "",
   ocupacion: "",
   problema: "",
-  experiencia_ia: "",
-  disponibilidad: "",
+  personas: "",
   acepta_datos: false,
   acepta_comercial: false,
 };
@@ -25,8 +30,6 @@ const PROBLEM_MAX = 600;
 const inputClass =
   "w-full rounded-xl bg-background/80 border border-hairline px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-academy focus:outline-none focus:ring-1 focus:ring-academy transition";
 const labelClass = "block text-xs font-mono uppercase tracking-widest text-muted-foreground mb-2";
-const choiceClass =
-  "flex items-center gap-3 p-3.5 rounded-xl border border-hairline bg-background/60 cursor-pointer hover:border-academy/40 transition has-[:checked]:border-academy has-[:checked]:bg-academy/[0.08]";
 
 function Req() {
   return (
@@ -37,7 +40,7 @@ function Req() {
   );
 }
 
-/** Secciones 17 (llamado final) y 18 (formulario de inscripción). */
+/** Llamado final y formulario para contar el caso. */
 export function ExcelAppLeadForm() {
   const [form, setForm] = useState<FormState>(initial);
   const [website, setWebsite] = useState("");
@@ -65,7 +68,7 @@ export function ExcelAppLeadForm() {
         canal: "excel_app_ia_landing",
         tipo_documento: "DNI",
         notas: buildLeadNotes(form),
-        urgencia: form.disponibilidad === "si" ? "alta" : "media",
+        urgencia: "media",
         website,
       });
       if (result.success) {
@@ -94,32 +97,25 @@ export function ExcelAppLeadForm() {
         className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40rem] max-w-full h-[22rem] rounded-full bg-academy/10 blur-[120px] -z-10"
       />
       <div className="mx-auto max-w-6xl px-6 lg:px-10 grid gap-12 lg:grid-cols-2 lg:items-start">
-        {/* 17 · Llamado final */}
+        {/* Llamado final */}
         <div className="lg:sticky lg:top-28">
           <div className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-muted-foreground">
             <span className="w-6 h-px bg-primary/60" />
-            Segunda edición
+            Empecemos por tu caso
           </div>
           <h2 className="mt-5 text-4xl md:text-5xl font-semibold tracking-tight leading-tight text-gradient">
-            Tu próxima solución empresarial puede comenzar con una idea y{" "}
-            <span className="font-serif-italic text-academy">cuatro clases</span> de trabajo bien
-            enfocado.
+            ¿Qué Excel te quita <span className="font-serif-italic text-academy">más tiempo</span>?
           </h2>
           <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed">
-            Conoces los problemas de tu negocio. Ahora aprende una manera práctica de comenzar a
-            resolverlos construyendo tu propio software con ayuda de IA.
-          </p>
-          <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            En <strong className="text-foreground">{COURSE.name}</strong> tendrás una metodología
-            clara, una aplicación de referencia guiada, espacio para desarrollar tu propio MVP y
-            asesoría individual dentro de un grupo reducido.
+            Cuéntamelo y te digo qué app saldría en el taller. Puedes escribirme por WhatsApp o
+            dejarme tus datos aquí.
           </p>
           <ul className="mt-8 grid grid-cols-2 gap-3 text-sm">
             {[
-              ["12 h + 2 h", "en vivo y personalizadas"],
-              ["12", "participantes máx."],
-              [COURSE.startShort, "inicio"],
-              [formatPEN(COURSE.price), "inversión"],
+              ["5 horas", "para armar tu app"],
+              ["1 hora", "de consultoría"],
+              ["1 a 1", "el día que elijas"],
+              [formatPEN(WORKSHOP.price), "en dos pagos"],
             ].map(([n, l]) => (
               <li key={l} className="rounded-xl border border-hairline bg-surface/40 p-4">
                 <span className="block text-xl font-semibold text-foreground">{n}</span>
@@ -134,14 +130,11 @@ export function ExcelAppLeadForm() {
             className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-academy transition-colors"
           >
             <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
-            Tengo una pregunta sobre mi proyecto →
+            Prefiero escribirte por WhatsApp →
           </a>
-          <p className="mt-8 text-sm italic text-muted-foreground">
-            AI Business Builder comienza aquí. Tu aplicación puede seguir creciendo contigo.
-          </p>
         </div>
 
-        {/* 18 · Formulario */}
+        {/* Formulario */}
         <div className="rounded-3xl border border-academy/30 bg-surface/40 p-6 sm:p-10 backdrop-blur-xl shadow-2xl shadow-black/60">
           {submitted ? (
             <div className="text-center py-8 animate-in fade-in zoom-in-95" role="status">
@@ -149,20 +142,23 @@ export function ExcelAppLeadForm() {
                 <CheckCircle2 className="h-10 w-10 text-academy" />
               </div>
               <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                ¡Gracias por tu interés!
+                Recibí tu caso
               </h3>
               <p className="mt-3 text-muted-foreground leading-relaxed max-w-sm mx-auto">
-                Recibimos tu solicitud para{" "}
-                <strong className="text-foreground">{COURSE.name}</strong>.
+                Te escribo por WhatsApp para decirte qué app saldría de tu Excel. Si quieres
+                adelantar, envíamelo tú ahora.
               </p>
               <a
-                {...whatsAppLink("form-exito")}
+                {...whatsAppLink(
+                  "form-exito",
+                  caseMessage(form.problema, excelUsersLabel(form.personas)),
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 inline-flex items-center justify-center gap-3 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] px-6 py-3.5 text-sm font-semibold text-white transition-colors"
               >
                 <WhatsAppIcon className="w-5 h-5" />
-                ¿Una duda? Escríbenos por WhatsApp
+                Enviar mi caso por WhatsApp
               </a>
             </div>
           ) : (
@@ -170,12 +166,10 @@ export function ExcelAppLeadForm() {
               <Honeypot value={website} onChange={setWebsite} />
               <div>
                 <h3 className="text-2xl font-semibold tracking-tight text-foreground">
-                  Cuéntanos qué quieres construir
+                  Cuéntame tu Excel
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  Completa tus datos y comparte brevemente la idea de aplicación que te gustaría
-                  desarrollar. Te contactaremos con los pasos para inscribirte y validaremos si el
-                  alcance es apropiado para esta primera edición.
+                  Con estos datos te respondo qué se puede armar en las 5 horas del taller.
                 </p>
               </div>
 
@@ -253,7 +247,7 @@ export function ExcelAppLeadForm() {
 
               <div>
                 <label htmlFor="xa-problema" className={labelClass}>
-                  ¿Qué proceso o problema te gustaría convertir en una aplicación?
+                  ¿Para qué usas ese Excel y qué parte te quita más tiempo?
                   <Req />
                 </label>
                 <textarea
@@ -273,62 +267,28 @@ export function ExcelAppLeadForm() {
               </div>
 
               <div>
-                <label htmlFor="xa-exp" className={labelClass}>
-                  ¿Qué experiencia tienes utilizando herramientas de IA?
+                <label htmlFor="xa-personas" className={labelClass}>
+                  ¿Cuántas personas lo usan?
                   <Req />
                 </label>
                 <select
-                  id="xa-exp"
+                  id="xa-personas"
                   required
-                  name="experiencia_ia"
-                  value={form.experiencia_ia}
+                  name="personas"
+                  value={form.personas}
                   onChange={onChange}
                   className={inputClass}
                 >
                   <option value="" disabled>
                     Selecciona una opción
                   </option>
-                  {AI_EXPERIENCE.map((o) => (
+                  {EXCEL_USERS.map((o) => (
                     <option key={o.value} value={o.value}>
                       {o.label}
                     </option>
                   ))}
                 </select>
               </div>
-
-              <fieldset>
-                <legend className={labelClass}>
-                  ¿Cuentas con disponibilidad para las seis fechas?
-                  <Req />
-                </legend>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <label className={choiceClass}>
-                    <input
-                      type="radio"
-                      required
-                      name="disponibilidad"
-                      value="si"
-                      checked={form.disponibilidad === "si"}
-                      onChange={onChange}
-                      className="accent-academy"
-                    />
-                    <span className="text-sm text-foreground/90 font-medium">Sí</span>
-                  </label>
-                  <label className={choiceClass}>
-                    <input
-                      type="radio"
-                      name="disponibilidad"
-                      value="consultar"
-                      checked={form.disponibilidad === "consultar"}
-                      onChange={onChange}
-                      className="accent-academy"
-                    />
-                    <span className="text-sm text-foreground/90 font-medium">
-                      Necesito consultar
-                    </span>
-                  </label>
-                </div>
-              </fieldset>
 
               <div className="space-y-3 pt-1">
                 <label className="flex items-start gap-3 text-sm text-muted-foreground leading-relaxed cursor-pointer">
@@ -362,7 +322,7 @@ export function ExcelAppLeadForm() {
                     className="mt-1 accent-academy"
                   />
                   <span>
-                    Acepto recibir comunicaciones comerciales de TIDEO sobre este y otros cursos
+                    Acepto recibir comunicaciones comerciales de TIDEO sobre este y otros servicios
                     (opcional).
                   </span>
                 </label>
@@ -400,13 +360,13 @@ export function ExcelAppLeadForm() {
                   </>
                 ) : (
                   <>
-                    Enviar mi interés
+                    Enviar mi caso
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
               </button>
               <p className="text-center text-xs text-muted-foreground">
-                Vacantes limitadas a 12 personas por el modelo de acompañamiento personalizado.
+                Enviar tu caso no te compromete a pagar nada.
               </p>
             </form>
           )}

@@ -155,7 +155,7 @@ const services: Service[] = [
     slug: "ia",
     cta: "Cuéntanos tu caso",
     extra: {
-      label: "Ver curso De Excel a tu App con IA",
+      label: "Ver taller: convierte tu Excel en app",
       href: excelAppUrl("home_card_app_ia"),
     },
   },

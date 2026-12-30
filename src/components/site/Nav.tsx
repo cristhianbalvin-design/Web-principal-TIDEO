@@ -3,35 +3,33 @@ import { useEffect, useState } from "react";
 import { HoverBorderGradient } from "@/components/ui/hover-border-gradient";
 import isotipo from "@/assets/tideo-isotipo.png";
 import { excelAppUrl, operaUrl } from "@/lib/site";
-import { COURSE } from "@/content/excel-app-ia";
 
 const links = [
   { to: "/", label: "Inicio" },
   { to: "/", label: "Trabajo", hash: "#trabajo" },
   { to: "/", label: "OPERA", external: operaUrl("home_nav") },
-  { to: "/", label: "Curso App IA", external: excelAppUrl("home_nav") },
+  { to: "/", label: "Taller App IA", external: excelAppUrl("home_nav") },
   { to: "/", label: "Ecosistema", hash: "#ecosistema" },
   { to: "/", label: "Insights", hash: "#insights" },
   { to: "/guias", label: "Guías" },
   { to: "/contacto", label: "Contacto" },
 ] as const;
 
-/** Franja de anuncio del curso, sobre el menú (solo en la home, para el tráfico de campañas). */
-function CourseBanner() {
+/** Franja de anuncio del taller, sobre el menú (solo en la home, para el tráfico de campañas). */
+function WorkshopBanner() {
   return (
     <a
       href={excelAppUrl("home_banner")}
       className="group flex h-10 items-center justify-center gap-2 bg-academy px-4 text-xs sm:text-sm font-medium text-background transition-colors hover:bg-academy/90"
     >
-      <span className="font-semibold">Nuevo curso:</span>
       <span className="truncate">
-        <span className="sm:hidden">De Excel a tu App con IA</span>
+        <span className="sm:hidden">Convierte tu Excel en una app, 1 a 1</span>
         <span className="hidden sm:inline">
-          {COURSE.name} · Inicio {COURSE.startShort} · Cupos limitados
+          Convierte tu Excel en una app en 5 horas, 1 a 1 y con tus datos
         </span>
       </span>
       <span className="shrink-0 font-semibold underline underline-offset-2 decoration-background/40 group-hover:decoration-background">
-        Ver curso →
+        Ver taller →
       </span>
     </a>
   );
@@ -55,7 +53,7 @@ export function Nav({ courseBanner = false }: { courseBanner?: boolean }) {
           : "bg-transparent"
       }`}
     >
-      {courseBanner && <CourseBanner />}
+      {courseBanner && <WorkshopBanner />}
       <div className="mx-auto max-w-7xl px-6 lg:px-10 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5 group">
           <img

@@ -53,26 +53,31 @@ describe("notas del lead para el CRM", () => {
     whatsapp: "999",
     ocupacion: "Logística",
     problema: "  Solicitudes de compra en Excel  ",
-    experiencia_ia: "basica" as const,
-    disponibilidad: "si" as const,
+    personas: "2_a_5" as const,
     acepta_datos: true,
     acepta_comercial: false,
   };
 
-  it("incluye curso, problema, experiencia, disponibilidad, consentimiento y origen", () => {
+  it("incluye taller, proceso, personas, consentimiento y origen", () => {
     const notes = buildLeadNotes(base);
-    expect(notes).toContain("Curso: De Excel a tu Propia App con IA");
+    expect(notes).toContain("Taller 1 a 1: de Excel a tu propia app con IA");
     expect(notes).toContain("Proceso a convertir en app: Solicitudes de compra en Excel |");
-    expect(notes).toContain("Experiencia con IA: Básica");
-    expect(notes).toContain("Disponibilidad 6 fechas: Sí");
+    expect(notes).toContain("Personas que usan el Excel: De 2 a 5 personas");
     expect(notes).toContain("Acepta comunicaciones comerciales: No");
     expect(notes).toContain("Origen: app-ia.tideo.tech");
   });
+});
 
-  it("marca 'Necesita consultar' cuando no confirma las fechas", () => {
-    expect(buildLeadNotes({ ...base, disponibilidad: "consultar" })).toContain(
-      "Disponibilidad 6 fechas: Necesita consultar",
-    );
+describe("mensajes de WhatsApp", () => {
+  it("el botón pide contar el caso", () => {
+    for (const t of ["Lo uso para:", "Lo llenan", "Lo que más tiempo me quita es:"])
+      expect(content.WHATSAPP_MESSAGE).toContain(t);
+  });
+
+  it("quien llenó el formulario manda su caso ya escrito", () => {
+    const m = content.caseMessage("  Inventario del almacén ", "De 2 a 5 personas");
+    expect(m).toContain("Quiero convertir en app: Inventario del almacén\n");
+    expect(m).toContain("Lo usan: De 2 a 5 personas");
   });
 });
 
@@ -97,17 +102,14 @@ describe("contenido publicado", () => {
     }
   });
 
-  it("las 4 sesiones caen en lunes o miércoles y coinciden con inicio y fin del curso", () => {
-    const months: Record<string, number> = { diciembre: 11, enero: 0 };
-    const dates = content.SESSIONS.map((s) => {
-      const m = s.date.match(/(\d+) de (\w+) de (\d{4})/);
-      if (!m) throw new Error(s.date);
-      return new Date(Date.UTC(Number(m[3]), months[m[2]], Number(m[1])));
-    });
-    expect(dates).toHaveLength(content.COURSE.sessions);
-    for (const d of dates) expect([1, 3]).toContain(d.getUTCDay());
-    expect(dates[0].toISOString().slice(0, 10)).toBe(content.COURSE.startDate);
-    expect(dates.at(-1)!.toISOString().slice(0, 10)).toBe(content.COURSE.endDate);
+  it("los dos pagos suman el precio del taller", () => {
+    const { price, installments, installment } = content.WORKSHOP;
+    expect(installments * installment).toBe(price);
+  });
+
+  it("no queda nada del curso grupal que ya cerró", () => {
+    const text = JSON.stringify(content);
+    expect(text).not.toMatch(/diciembre|S\/ 500|vacante|sesiones|participantes|inscri/i);
   });
 
   it("no usa lenguaje que minimice lo que se construye", () => {
@@ -116,9 +118,7 @@ describe("contenido publicado", () => {
       if (typeof v === "string") strings.push(v);
       else if (v && typeof v === "object") Object.values(v).forEach(walk);
     };
-    // AI_EXPERIENCE describe la experiencia del alumno ("Básica"), no el MVP.
-    const { AI_EXPERIENCE: _skip, ...rest } = content;
-    walk(rest);
+    walk(content);
     const MINIMIZING = /b[aá]sic|sencill|simple|pequeñ|mini ?app|miniaplic|acotad/i;
     for (const s of strings) expect(s).not.toMatch(MINIMIZING);
     const dir = new URL("../src/components/excel-app-ia/", import.meta.url);
@@ -129,12 +129,6 @@ describe("contenido publicado", () => {
     }
   });
 
-  it("el stack incluye las plataformas y agentes del curso", () => {
-    expect(content.STACK.map((t) => t.name)).toEqual(["Lovable", "Supabase", "GitHub", "Vercel"]);
-    expect(content.STACK[0]).toMatchObject({ alt: "Claude Design" });
-    expect(content.AGENTS.map((a) => a.name)).toEqual(["Claude Code", "Codex", "Gemini"]);
-  });
-
   it("las maquetas van rotuladas como ejemplo ilustrativo", () => {
     const dir = new URL("../src/components/excel-app-ia/", import.meta.url);
     const frame = readFileSync(new URL("mockups/frame.tsx", dir), "utf8");
@@ -143,9 +137,5 @@ describe("contenido publicado", () => {
     for (const f of ["mockups/ExcelToApp.tsx", "ExcelAppShowcase.tsx"]) {
       expect(readFileSync(new URL(f, dir), "utf8"), f).toContain("<BrowserFrame");
     }
-  });
-
-  it("las horas por fase suman las 24 anunciadas", () => {
-    expect(content.PHASES.reduce((s, p) => s + p.hours, 0)).toBe(content.COURSE.hours);
   });
 });

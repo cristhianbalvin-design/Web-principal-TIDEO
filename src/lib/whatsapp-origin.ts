@@ -17,7 +17,17 @@ const STORAGE_KEY = "tideo_wa_origin";
 
 /** Nombres de botón permitidos (aparecen en el mensaje y en el píxel). */
 export type WhatsAppButton =
-  "faq" | "pregunta-proyecto" | "form-exito" | "form-error" | "flotante" | "footer";
+  | "nav"
+  | "hero"
+  | "pasos"
+  | "precio"
+  | "barra-fija"
+  | "faq"
+  | "pregunta-proyecto"
+  | "form-exito"
+  | "form-error"
+  | "flotante"
+  | "footer";
 
 /** Acorta el nombre de campaña: TIDEO_ACAD_LEADS_PE_202611 → "leads". */
 export function shortCampaign(campaign: string): string {

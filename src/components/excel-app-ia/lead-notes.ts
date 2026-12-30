@@ -1,4 +1,4 @@
-import { AI_EXPERIENCE, COURSE, type AiExperience } from "@/content/excel-app-ia";
+import { WORKSHOP, excelUsersLabel, type ExcelUsers } from "@/content/excel-app-ia";
 
 export interface ExcelAppFormState {
   nombre: string;
@@ -6,20 +6,17 @@ export interface ExcelAppFormState {
   whatsapp: string;
   ocupacion: string;
   problema: string;
-  experiencia_ia: AiExperience | "";
-  disponibilidad: "si" | "consultar" | "";
+  personas: ExcelUsers | "";
   acepta_datos: boolean;
   acepta_comercial: boolean;
 }
 
 /** Notas que llegan al CRM: todo lo que el formulario pregunta y no tiene campo propio. */
 export function buildLeadNotes(f: ExcelAppFormState): string {
-  const exp = AI_EXPERIENCE.find((e) => e.value === f.experiencia_ia)?.label ?? "Sin indicar";
   return [
-    `Curso: ${COURSE.name} (${COURSE.program} · ${COURSE.level}, ${COURSE.cohort})`,
+    WORKSHOP.name,
     `Proceso a convertir en app: ${f.problema.trim()}`,
-    `Experiencia con IA: ${exp}`,
-    `Disponibilidad 6 fechas: ${f.disponibilidad === "si" ? "Sí" : "Necesita consultar"}`,
+    `Personas que usan el Excel: ${excelUsersLabel(f.personas)}`,
     `Acepta comunicaciones comerciales: ${f.acepta_comercial ? "Sí" : "No"}`,
     "Origen: app-ia.tideo.tech",
   ].join(" | ");
