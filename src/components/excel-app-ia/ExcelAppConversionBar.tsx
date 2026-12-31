@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { COURSE, formatPEN } from "@/content/excel-app-ia";
+import { WORKSHOP, formatPEN } from "@/content/excel-app-ia";
 import { WhatsAppIcon, whatsAppLink } from "./shared";
 
 /**
- * Sección 19: barra fija de conversión + botón flotante de WhatsApp.
+ * Barra fija de conversión + botón flotante de WhatsApp.
  * La barra aparece al pasar el hero y se oculta mientras el formulario está en pantalla,
  * para no tapar el botón de envío. El botón de WhatsApp sube cuando la barra está visible.
  */
@@ -42,27 +42,25 @@ export function ExcelAppConversionBar() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-3 flex items-center justify-between gap-4">
           <p className="min-w-0 text-xs sm:text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">
-              {COURSE.program} · {COURSE.level}
-            </span>
+            <span className="font-semibold text-foreground">{WORKSHOP.shortName}</span>
             <span className="hidden md:inline">
               {" "}
-              — 12 h en vivo + 2 h personalizadas · 12 vacantes máximo · Inicio {
-                COURSE.startShort
-              }{" "}
-              ·{" "}
+              · 5 horas para armar tu app + 1 de consultoría
             </span>
             <span className="block md:inline">
-              <strong className="text-academy">{formatPEN(COURSE.price)}</strong> · inscripción
-              hasta el {COURSE.enrollmentDeadlineLabel}
+              <span className="hidden md:inline"> · </span>
+              <strong className="text-academy">{formatPEN(WORKSHOP.price)}</strong> en dos pagos
             </span>
           </p>
           <a
-            href="#inscripcion"
+            {...whatsAppLink("barra-fija")}
+            target="_blank"
+            rel="noopener noreferrer"
             tabIndex={showBar ? 0 : -1}
-            className="shrink-0 inline-flex items-center justify-center rounded-full bg-academy px-5 py-2.5 text-sm font-semibold text-background hover:bg-academy/90 transition-colors"
+            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-academy px-5 py-2.5 text-sm font-semibold text-background hover:bg-academy/90 transition-colors"
           >
-            Inscribirme
+            <WhatsAppIcon className="w-4 h-4" />
+            Cuéntame tu Excel
           </a>
         </div>
       </div>
@@ -71,7 +69,7 @@ export function ExcelAppConversionBar() {
         {...whatsAppLink("flotante")}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Consultar por WhatsApp sobre el curso De Excel a tu Propia App con IA"
+        aria-label="Cuéntame tu Excel por WhatsApp"
         className={`fixed right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_4px_25px_rgba(37,211,102,0.45)] hover:scale-110 active:scale-95 transition-all duration-300 ${
           showBar ? "bottom-24 md:bottom-20" : "bottom-6"
         }`}

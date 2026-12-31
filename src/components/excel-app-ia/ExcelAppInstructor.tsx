@@ -1,4 +1,4 @@
-import { Award, BadgeCheck, CheckCircle2, Sparkles } from "lucide-react";
+import { Award, CheckCircle2, Sparkles } from "lucide-react";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import instructorPhoto from "@/assets/instructor-cristhian-balvin.jpg";
 import { Section } from "./shared";
@@ -10,7 +10,7 @@ const highlights = [
   "Metodología TIDEO",
 ];
 
-/** Sección 15: quién te acompaña (docente del curso). */
+/** Quién te acompaña en el taller. */
 export function ExcelAppInstructor() {
   return (
     <Section id="docente" className="border-t border-hairline">
@@ -35,7 +35,7 @@ export function ExcelAppInstructor() {
             <div className="relative w-full max-w-[260px] aspect-[3/4] rounded-2xl overflow-hidden border border-academy/40 bg-background shadow-[0_0_40px_-10px_rgba(249,115,22,0.3)]">
               <img
                 src={instructorPhoto}
-                alt="Cristhian Balvin, docente del curso De Excel a tu Propia App con IA"
+                alt="Cristhian Balvin, quien te acompaña en el taller 1 a 1"
                 className="w-full h-full object-cover object-top"
                 loading="lazy"
               />
@@ -58,7 +58,7 @@ export function ExcelAppInstructor() {
 
           <div className="md:col-span-7 space-y-4">
             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold uppercase tracking-wider bg-academy/10 text-academy border border-academy/30">
-              AI Business Builder · Docente
+              Taller 1 a 1
             </span>
             <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
               Cristhian Balvin
@@ -74,9 +74,8 @@ export function ExcelAppInstructor() {
                 empresarial con IA, entre ellos OPERA, el ERP de la consultora.
               </p>
               <p className="text-muted-foreground">
-                La metodología del curso recoge esos proyectos reales: cómo formular requerimientos,
-                estructurar la información, probar funcionalidades y decidir qué desarrollar
-                primero.
+                En el taller aplicamos esa misma forma de trabajar a tu Excel: entender el proceso,
+                ordenar los datos y decidir qué construir primero.
               </p>
             </div>
             <ul className="grid grid-cols-2 gap-3 pt-1 text-xs text-foreground/80">
@@ -87,11 +86,6 @@ export function ExcelAppInstructor() {
                 </li>
               ))}
             </ul>
-            <p className="flex items-start gap-2.5 rounded-xl border border-academy/30 bg-academy/[0.06] px-4 py-3 text-sm text-foreground/90">
-              <BadgeCheck className="h-4 w-4 shrink-0 text-academy mt-0.5" />
-              Al culminar recibes un certificado de TIDEO Tech &amp; Strategy avalado por Cristhian
-              Balvin.
-            </p>
           </div>
         </div>
       </div>

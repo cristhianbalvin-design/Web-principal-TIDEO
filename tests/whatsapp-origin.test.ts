@@ -27,7 +27,7 @@ describe("marca de origen de WhatsApp", () => {
   });
 
   it("agrega el código al final del mensaje sin tocar el texto base", () => {
-    const base = "Hola TIDEO, quiero información del curso De Excel a tu Propia App con IA.";
+    const base = "Hola, Cristhian. Quiero convertir un Excel en app.";
     expect(messageWithRef(base, "meta-leads", "flotante")).toBe(
       `${base} [ref: meta-leads/flotante]`,
     );

@@ -80,7 +80,7 @@ export function Hero() {
             href={excelAppUrl("home_hero_cta")}
             className="inline-flex items-center gap-2 rounded-full bg-academy px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-academy/90 shadow-[0_0_30px_-6px_rgba(249,115,22,0.6)]"
           >
-            Ver curso De Excel a tu App con IA <span aria-hidden>→</span>
+            Convierte tu Excel en app, 1 a 1 <span aria-hidden>→</span>
           </a>
           <HoverBorderGradient
             as={Link}

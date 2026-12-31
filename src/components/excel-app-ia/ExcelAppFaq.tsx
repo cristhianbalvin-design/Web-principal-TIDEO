@@ -9,7 +9,7 @@ import {
 import { FAQS } from "@/content/excel-app-ia";
 import { Section, whatsAppLink } from "./shared";
 
-/** Sección 16: preguntas frecuentes. */
+/** Preguntas frecuentes. */
 export function ExcelAppFaq() {
   return (
     <Section id="faq" className="border-t border-hairline" width="max-w-4xl">
@@ -44,14 +44,14 @@ export function ExcelAppFaq() {
         </Accordion>
       </div>
       <p className="mt-10 text-center text-sm text-muted-foreground">
-        ¿Tienes una pregunta sobre tu proyecto?{" "}
+        ¿Tienes otra pregunta?{" "}
         <a
           {...whatsAppLink("faq")}
           target="_blank"
           rel="noopener noreferrer"
           className="text-academy font-medium hover:underline"
         >
-          Escríbenos por WhatsApp
+          Escríbeme por WhatsApp
         </a>
       </p>
     </Section>

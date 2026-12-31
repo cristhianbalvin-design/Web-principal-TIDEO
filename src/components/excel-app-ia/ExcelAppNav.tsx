@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
 import isotipo from "@/assets/tideo-isotipo.png";
+import { whatsAppLink } from "./shared";
 
 const navLinks = [
-  { href: "#metodo", label: "Método" },
-  { href: "#stack", label: "Stack" },
-  { href: "#temario", label: "Temario" },
-  { href: "#proyectos", label: "Proyectos" },
-  { href: "#ruta", label: "Ruta" },
+  { href: "#como-funciona", label: "Cómo funciona" },
+  { href: "#ejemplos", label: "Ejemplos" },
   { href: "#inversion", label: "Inversión" },
+  { href: "#docente", label: "Quién te acompaña" },
   { href: "#faq", label: "Preguntas" },
 ];
 
@@ -40,12 +39,15 @@ export function ExcelAppNav() {
           <span className="font-semibold tracking-tight text-foreground flex items-center gap-2 min-w-0">
             TIDEO
             <span className="truncate inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium tracking-wide uppercase bg-academy/15 text-academy border border-academy/30">
-              AI Business Builder
+              Taller 1 a 1
             </span>
           </span>
         </a>
 
-        <nav aria-label="Secciones del curso" className="hidden lg:flex items-center gap-7 text-sm">
+        <nav
+          aria-label="Secciones del taller"
+          className="hidden lg:flex items-center gap-7 text-sm"
+        >
           {navLinks.map((l) => (
             <a
               key={l.href}
@@ -58,10 +60,12 @@ export function ExcelAppNav() {
         </nav>
 
         <a
-          href="#inscripcion"
+          {...whatsAppLink("nav")}
+          target="_blank"
+          rel="noopener noreferrer"
           className="hidden sm:inline-flex items-center justify-center rounded-full bg-academy px-5 py-2 text-sm font-medium text-background hover:bg-academy/90 transition-colors shadow-[0_0_24px_-4px_rgba(249,115,22,0.45)] shrink-0"
         >
-          Inscribirme →
+          Cuéntame tu Excel →
         </a>
 
         <button
@@ -95,11 +99,12 @@ export function ExcelAppNav() {
             </a>
           ))}
           <a
-            href="#inscripcion"
-            onClick={() => setOpen(false)}
+            {...whatsAppLink("nav")}
+            target="_blank"
+            rel="noopener noreferrer"
             className="block text-center rounded-full bg-academy px-4 py-2.5 text-sm font-semibold text-background mt-3"
           >
-            Quiero construir mi propia app →
+            Cuéntame tu Excel →
           </a>
         </div>
       )}

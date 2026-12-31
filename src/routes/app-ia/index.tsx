@@ -5,37 +5,30 @@ import { Footer } from "@/components/site/Footer";
 import { EXCEL_APP_URL, SITE_URL, WHATSAPP_HOME_MESSAGE, jsonLdScript } from "@/lib/site";
 import { captureOrigin } from "@/lib/whatsapp-origin";
 import { whatsAppLink } from "@/components/excel-app-ia/shared";
-import { COURSE, SEO } from "@/content/excel-app-ia";
+import { SEO, WORKSHOP } from "@/content/excel-app-ia";
 
 import { ExcelAppNav } from "@/components/excel-app-ia/ExcelAppNav";
 import { ExcelAppHero } from "@/components/excel-app-ia/ExcelAppHero";
 import { ExcelAppStory } from "@/components/excel-app-ia/ExcelAppStory";
 import { ExcelAppAudience } from "@/components/excel-app-ia/ExcelAppAudience";
-import { ExcelAppDifference } from "@/components/excel-app-ia/ExcelAppDifference";
-import { ExcelAppMethod } from "@/components/excel-app-ia/ExcelAppMethod";
-import { ExcelAppStack } from "@/components/excel-app-ia/ExcelAppStack";
-import { ExcelAppSyllabus } from "@/components/excel-app-ia/ExcelAppSyllabus";
 import { ExcelAppShowcase } from "@/components/excel-app-ia/ExcelAppShowcase";
 import { ExcelAppProjects } from "@/components/excel-app-ia/ExcelAppProjects";
-import { ExcelAppRoadmap } from "@/components/excel-app-ia/ExcelAppRoadmap";
 import { ExcelAppPricing } from "@/components/excel-app-ia/ExcelAppPricing";
 import { ExcelAppInstructor } from "@/components/excel-app-ia/ExcelAppInstructor";
 import { ExcelAppFaq } from "@/components/excel-app-ia/ExcelAppFaq";
 import { ExcelAppLeadForm } from "@/components/excel-app-ia/ExcelAppLeadForm";
 import { ExcelAppConversionBar } from "@/components/excel-app-ia/ExcelAppConversionBar";
 
-/** Ficha schema.org del curso: ayuda a buscadores y agentes a entender fechas, modalidad y precio. */
-const excelAppCourseJsonLd = {
+/** Ficha schema.org del taller: ayuda a buscadores y agentes a entender qué es y cuánto cuesta. */
+const workshopJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Course",
-  "@id": `${EXCEL_APP_URL}#course`,
-  name: COURSE.name,
-  alternateName: `${COURSE.program} · ${COURSE.level}`,
+  "@type": "Service",
+  "@id": `${EXCEL_APP_URL}#taller`,
+  name: WORKSHOP.name,
   description: SEO.description,
   url: EXCEL_APP_URL,
-  inLanguage: "es",
-  educationalLevel: "Principiante",
-  isAccessibleForFree: false,
+  serviceType: "Taller 1 a 1",
+  areaServed: "PE",
   provider: {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
@@ -44,30 +37,10 @@ const excelAppCourseJsonLd = {
   },
   offers: {
     "@type": "Offer",
-    category: "Paid",
-    price: String(COURSE.price),
-    priceCurrency: COURSE.currency,
-    availability: "https://schema.org/LimitedAvailability",
-    url: `${EXCEL_APP_URL}#inscripcion`,
-  },
-  hasCourseInstance: {
-    "@type": "CourseInstance",
-    name: COURSE.cohort,
-    courseMode: "Online",
-    startDate: COURSE.startDate,
-    endDate: COURSE.endDate,
-    courseWorkload: `PT${COURSE.hours}H`,
-    maximumAttendeeCapacity: COURSE.maxSeats,
-    instructor: { "@type": "Person", name: "Cristhian Balvin" },
-    location: { "@type": "VirtualLocation", url: EXCEL_APP_URL },
-    courseSchedule: {
-      "@type": "Schedule",
-      repeatFrequency: "P1W",
-      byDay: "https://schema.org/Saturday",
-      startTime: "09:00",
-      endTime: "13:00",
-      scheduleTimezone: "America/Lima",
-    },
+    price: String(WORKSHOP.price),
+    priceCurrency: WORKSHOP.currency,
+    availability: "https://schema.org/InStock",
+    url: `${EXCEL_APP_URL}#inversion`,
   },
 } as const;
 
@@ -89,7 +62,7 @@ export const Route = createFileRoute("/app-ia/")({
     ],
     // La landing vive en su subdominio; /app-ia en www es la misma página.
     links: [{ rel: "canonical", href: EXCEL_APP_URL }],
-    scripts: [jsonLdScript(excelAppCourseJsonLd)],
+    scripts: [jsonLdScript(workshopJsonLd)],
   }),
 });
 
@@ -106,14 +79,9 @@ function ExcelAppLanding() {
         <TracingBeam>
           <ExcelAppHero />
           <ExcelAppStory />
-          <ExcelAppAudience />
-          <ExcelAppDifference />
-          <ExcelAppMethod />
-          <ExcelAppStack />
-          <ExcelAppSyllabus />
           <ExcelAppShowcase />
           <ExcelAppProjects />
-          <ExcelAppRoadmap />
+          <ExcelAppAudience />
           <ExcelAppPricing />
           <ExcelAppInstructor />
           <ExcelAppFaq />

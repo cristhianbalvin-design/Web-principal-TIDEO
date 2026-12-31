@@ -50,7 +50,22 @@ export function Section({
   );
 }
 
-/** Botón principal (naranja Academy) que lleva al formulario. */
+/** Botón principal (naranja Academy): abre WhatsApp con el mensaje para contar el caso. */
+export function WhatsAppCta({ children, button }: { children: ReactNode; button: WhatsAppButton }) {
+  return (
+    <a
+      {...whatsAppLink(button)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-academy px-8 py-4 text-base font-semibold text-background hover:bg-academy/90 transition-all duration-200 shadow-[0_0_30px_-6px_rgba(249,115,22,0.6)] hover:shadow-[0_0_40px_-4px_rgba(249,115,22,0.8)]"
+    >
+      <WhatsAppIcon className="w-5 h-5" />
+      {children}
+    </a>
+  );
+}
+
+/** Botón con el mismo estilo que lleva a una sección (lo usa la landing de mantenimiento). */
 export function PrimaryCta({
   children,
   href = "#inscripcion",

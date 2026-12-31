@@ -3,7 +3,7 @@ import { SectionHeader } from "@/components/site/SectionHeader";
 import { AUDIENCE_NO, AUDIENCE_YES } from "@/content/excel-app-ia";
 import { Section } from "./shared";
 
-/** Sección 4: para quién es (y para quién no). */
+/** Para quién es (y para quién no). */
 export function ExcelAppAudience() {
   return (
     <Section id="para-quien" className="border-t border-hairline">
@@ -11,14 +11,12 @@ export function ExcelAppAudience() {
         eyebrow="¿Para quién es?"
         title={
           <>
-            Diseñado para profesionales que conocen el negocio y quieren{" "}
-            <span className="font-serif-italic text-academy">construir soluciones</span>
+            Para quien conoce el trabajo y quiere{" "}
+            <span className="font-serif-italic text-academy">su propia app</span>
           </>
         }
-        description="Pensado para quienes identifican problemas y oportunidades de mejora en su trabajo, pero no necesariamente tienen experiencia desarrollando software."
       />
-
-      <div className="mt-14 grid gap-6 lg:grid-cols-5">
+      <div className="mt-12 grid gap-6 lg:grid-cols-5">
         <div className="lg:col-span-3 rounded-2xl border border-academy/30 bg-surface/40 p-6 sm:p-8">
           <h3 className="text-sm font-mono uppercase tracking-widest text-academy">
             Es para ti si…
@@ -36,24 +34,13 @@ export function ExcelAppAudience() {
             ))}
           </ul>
         </div>
-
-        <div className="lg:col-span-2 flex flex-col gap-6">
-          <div className="rounded-2xl border border-hairline bg-surface/40 p-6 sm:p-8">
-            <h3 className="text-lg font-semibold text-foreground">
-              No necesitas ser programador profesional.
-            </h3>
-            <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-              Sí debes manejar una computadora con soltura, tener disposición para experimentar con
-              herramientas digitales y dedicar tiempo a desarrollar tu proyecto durante y entre las
-              sesiones.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-hairline bg-background/60 p-6 sm:p-8">
-            <h3 className="flex items-center gap-2 text-sm font-mono uppercase tracking-widest text-muted-foreground">
-              <X className="h-4 w-4" /> ¿Para quién no es?
-            </h3>
-            <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{AUDIENCE_NO}</p>
-          </div>
+        <div className="lg:col-span-2 rounded-2xl border border-hairline bg-background/60 p-6 sm:p-8">
+          <h3 className="flex items-center gap-2 text-sm font-mono uppercase tracking-widest text-muted-foreground">
+            <X className="h-4 w-4" /> ¿Para quién no es?
+          </h3>
+          <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+            {AUDIENCE_NO}
+          </p>
         </div>
       </div>
     </Section>

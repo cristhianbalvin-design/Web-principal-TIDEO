@@ -44,7 +44,7 @@ const TABS = [
   },
 ] as const;
 
-/** Vitrina de ejemplos ilustrativos de aplicaciones que se pueden construir en el curso. */
+/** Vitrina de ejemplos ilustrativos de aplicaciones que se pueden construir en el taller. */
 export function ExcelAppShowcase() {
   const [active, setActive] = useState(0);
   const tab = TABS[active];
@@ -65,7 +65,7 @@ export function ExcelAppShowcase() {
       />
       <SectionHeader
         align="center"
-        eyebrow="Así se ve lo que vas a construir"
+        eyebrow="Así puede verse tu app"
         title={
           <>
             Aplicaciones empresariales{" "}
@@ -73,7 +73,7 @@ export function ExcelAppShowcase() {
             proceso
           </>
         }
-        description="Ejemplos ilustrativos del tipo de aplicación que puedes desarrollar en el curso: con base de datos, usuarios, estados y reglas de negocio."
+        description="Ejemplos ilustrativos, con datos ficticios. Qué partes entran en tu taller lo vemos contigo según tu caso."
       />
 
       <div
