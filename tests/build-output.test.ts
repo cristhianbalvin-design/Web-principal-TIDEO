@@ -75,6 +75,12 @@ describe.skipIf(!hasBuild)("HTML prerenderizado", () => {
     expect(html).toContain('property="og:type" content="website"');
   });
 
+  it("solo la landing del taller se muestra sin la animación de entrada", () => {
+    expect(page("app-ia/index.html")).not.toContain('class="preloader');
+    for (const file of ["index.html", "opera/index.html", "powerbi/index.html"])
+      expect(page(file), file).toContain('class="preloader');
+  });
+
   it("el título de la home nombra OPERA y los sistemas a medida", () => {
     const html = page("index.html");
     expect(html).toMatch(/<title>TIDEO[^<]*OPERA[^<]*sistemas a medida[^<]*<\/title>/);
