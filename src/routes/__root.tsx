@@ -4,6 +4,7 @@ import {
   Outlet,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -11,6 +12,7 @@ import {
 import { MetaPixelRouteTracker } from "@/components/site/MetaPixelRouteTracker";
 import { NotFound } from "@/components/site/NotFound";
 import { Preloader } from "@/components/site/Preloader";
+import { isUnderLanding } from "@/lib/host-routes";
 import { captureAttribution } from "@/lib/leads";
 import { META_PIXEL_SNIPPET } from "@/lib/meta-pixel";
 import { SITE_URL } from "@/lib/site";
@@ -120,6 +122,10 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // La landing del taller recibe visitas de anuncios: se muestra de inmediato, sin la animación.
+  const skipPreloader = useRouterState({
+    select: (s) => isUnderLanding("/app-ia", s.location.pathname),
+  });
 
   // Guarda los UTM de la primera página con parámetros (p. ej. llegada desde tideo.tech a OPERA).
   useEffect(() => {
@@ -129,7 +135,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <MetaPixelRouteTracker />
-      <Preloader />
+      {!skipPreloader && <Preloader />}
       <Outlet />
     </QueryClientProvider>
   );
